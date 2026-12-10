@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
   description: "How EXHALE collects, uses, and protects your personal information.",
 };
@@ -21,7 +22,7 @@ const sections = [
   },
   {
     title: "Cookies",
-    body: `Our website uses only essential cookies required for secure authentication (admin area). We do not use advertising or analytics tracking cookies.`,
+    body: `Our website uses essential cookies required for secure authentication (admin area), and Google Analytics to understand how the site is used. Google Analytics sets cookies and records pages viewed, approximate location, and device type. We do not use advertising or re-targeting cookies, and we never send your name, email, or payment details to Google. You can opt out using Google\u2019s browser add-on or your browser\u2019s privacy settings.`,
   },
   {
     title: "Your Rights",
@@ -40,7 +41,7 @@ export default function PrivacyPage() {
       <section
         className="relative overflow-hidden"
         style={{
-          background: "linear-gradient(160deg, #EDE4D8 0%, #E0D0BC 60%, #D4C0A8 100%)",
+          background: "var(--page-hero-bg)",
           paddingTop: "calc(var(--section) + 4rem)",
           paddingBottom: "var(--section)",
         }}
@@ -53,7 +54,7 @@ export default function PrivacyPage() {
               left: 0,
               right: 0,
               height: "50%",
-              background: "linear-gradient(180deg, rgba(250,245,238,0.5) 0%, transparent 100%)",
+              background: "var(--page-hero-wash)",
             }}
           />
         </div>
@@ -62,7 +63,7 @@ export default function PrivacyPage() {
           style={{ paddingLeft: "var(--gutter)", paddingRight: "var(--gutter)" }}
         >
           <div className="flex items-center gap-3 mb-7">
-            <span className="h-px w-5 block" style={{ background: "rgba(184,144,128,0.6)" }} />
+            <span className="h-px w-5 block" style={{ background: "var(--accent-line)" }} />
             <span className="label-sm text-[#B89080]">Legal</span>
           </div>
           <h1
@@ -72,7 +73,7 @@ export default function PrivacyPage() {
               fontSize: "clamp(2.5rem, 6vw, 5rem)",
               lineHeight: 1.05,
               letterSpacing: "-0.02em",
-              color: "#3D2E22",
+              color: "var(--color-espresso)",
             }}
           >
             Privacy
@@ -124,7 +125,7 @@ export default function PrivacyPage() {
                 <div
                   key={i}
                   className="py-8"
-                  style={{ borderTop: "1px solid rgba(184,144,128,0.2)" }}
+                  style={{ borderTop: "1px solid var(--border-warm)" }}
                 >
                   <h2
                     style={{
@@ -151,7 +152,7 @@ export default function PrivacyPage() {
                   </p>
                 </div>
               ))}
-              <div style={{ borderTop: "1px solid rgba(184,144,128,0.2)" }} />
+              <div style={{ borderTop: "1px solid var(--border-warm)" }} />
             </div>
           </div>
         </div>

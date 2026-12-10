@@ -174,6 +174,7 @@ export default async function AdminDashboard() {
           <div className="space-y-2">
             {[
               { href: "/admin/retreats/new", label: "Create new retreat" },
+              { href: "/admin/past-retreats", label: "Update past retreats" },
               { href: "/admin/registrations", label: "Review registrations" },
               { href: "/admin/faqs", label: "Edit FAQ content" },
               { href: "/admin/testimonials", label: "Manage testimonials" },

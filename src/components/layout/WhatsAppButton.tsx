@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 const PHONE = "972587280062";
-const MESSAGE = "Hi! I came across the EXHALE Desert Escape and I'd love to learn more.";
+const MESSAGE = "Hi! I came across EXHALE and I'd love to learn more.";
 const HREF = `https://wa.me/${PHONE}?text=${encodeURIComponent(MESSAGE)}`;
 
 export default function WhatsAppButton() {
@@ -25,16 +25,16 @@ export default function WhatsAppButton() {
         alignItems: "center",
         justifyContent: "center",
         background: "var(--color-linen)",
-        boxShadow: "0 4px 20px rgba(61,46,34,0.18)",
+        boxShadow: "var(--shadow-soft)",
         transition: "transform 0.2s ease, box-shadow 0.2s ease",
       }}
       onMouseEnter={(e) => {
         (e.currentTarget as HTMLAnchorElement).style.transform = "scale(1.08)";
-        (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 6px 28px rgba(61,46,34,0.26)";
+        (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 20px 48px rgba(31,33,24,0.14)";
       }}
       onMouseLeave={(e) => {
         (e.currentTarget as HTMLAnchorElement).style.transform = "scale(1)";
-        (e.currentTarget as HTMLAnchorElement).style.boxShadow = "0 4px 20px rgba(61,46,34,0.18)";
+        (e.currentTarget as HTMLAnchorElement).style.boxShadow = "var(--shadow-soft)";
       }}
     >
       <Image

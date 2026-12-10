@@ -7,9 +7,10 @@ import { prisma } from "@/lib/prisma";
 import { getSiteImages } from "@/lib/site-images";
 
 export const metadata: Metadata = {
-  title: "EXHALE Desert Escape",
+  alternates: { canonical: "/retreat" },
+  title: "EXHALE — Luxury Escapes for Women",
   description:
-    "A women-only desert retreat in Israel. Real rest, beautiful food, and open sky.",
+    "Women-only luxury escapes in Israel. Real rest, beautiful food, and nothing you have to attend.",
 };
 
 function formatRetreatDates(start: Date, end: Date) {
@@ -66,7 +67,7 @@ export default async function RetreatPage() {
         { q: "Who is this for?", a: "Women who are ready to rest. No retreat experience needed. Just a willingness to stop for a few days." },
         { q: "Can I come alone?", a: "Yes — and many women do. The atmosphere is warm and there's a natural ease among guests." },
         { q: "What about dietary needs?", a: "Our kitchen accommodates vegetarian, vegan, gluten-free, and most other requirements. Share yours when you register." },
-        { q: "How do I get there?", a: "We recommend driving. Noor Glamping is about 1 hour from Be'er Sheva and 2.5 hours from Tel Aviv. Full directions are sent after registration." },
+        { q: "How do I get there?", a: "We recommend driving. Full directions and arrival details are sent after registration." },
       ];
 
   return (
@@ -85,7 +86,7 @@ export default async function RetreatPage() {
           <div
             className="absolute inset-0"
             style={{
-              background: "linear-gradient(180deg, rgba(20,14,8,0.15) 0%, rgba(20,14,8,0.65) 100%)",
+              background: "var(--hero-overlay)",
             }}
           />
         </div>
@@ -108,13 +109,13 @@ export default async function RetreatPage() {
               fontSize: "clamp(3rem, 7vw, 6rem)",
               lineHeight: 1.0,
               letterSpacing: "-0.02em",
-              color: "#FAF7F2",
+              color: "var(--color-warm-white)",
               maxWidth: "16ch",
             }}
           >
             EXHALE
             <br />
-            <em style={{ fontStyle: "italic", opacity: 0.85 }}>Desert Escape</em>
+            <em style={{ fontStyle: "italic", opacity: 0.85 }}>Escapes for Women</em>
           </h1>
         </div>
       </section>
@@ -163,7 +164,7 @@ export default async function RetreatPage() {
                   <div
                     key={i}
                     className="py-3"
-                    style={{ borderTop: "1px solid rgba(184,144,128,0.18)" }}
+                    style={{ borderTop: "1px solid var(--border-warm)" }}
                   >
                     <p
                       style={{
@@ -177,7 +178,7 @@ export default async function RetreatPage() {
                     </p>
                   </div>
                 ))}
-                <div style={{ borderTop: "1px solid rgba(184,144,128,0.18)" }} />
+                <div style={{ borderTop: "1px solid var(--border-warm)" }} />
               </div>
             </div>
           </div>
@@ -188,7 +189,7 @@ export default async function RetreatPage() {
               style={{
                 position: "sticky",
                 top: "6rem",
-                borderTop: "1px solid rgba(184,144,128,0.3)",
+                borderTop: "1px solid var(--border-warm-strong)",
                 paddingTop: "2rem",
               }}
             >
@@ -212,7 +213,6 @@ export default async function RetreatPage() {
                   { label: "Duration", value: `${nights} nights` },
                   { label: "Location", value: retreat.location },
                   { label: "Group size", value: "Women only" },
-                  { label: "Availability", value: `${retreat.spotsRemaining} places left` },
                 ].map(({ label, value }) => (
                   <div key={label} className="flex justify-between items-baseline gap-4">
                     <span className="label-sm text-[#9B8F84]">{label}</span>
@@ -239,7 +239,7 @@ export default async function RetreatPage() {
                     fontWeight: 400,
                     fontSize: "0.75rem",
                     letterSpacing: "0.18em",
-                    background: "rgba(184,144,128,0.15)",
+                    background: "var(--surface-accent)",
                     color: "var(--color-taupe)",
                     marginBottom: "1rem",
                   }}
@@ -256,7 +256,7 @@ export default async function RetreatPage() {
                     fontSize: "0.75rem",
                     letterSpacing: "0.18em",
                     background: "var(--color-espresso)",
-                    color: "#FAF7F2",
+                    color: "var(--color-warm-white)",
                     marginBottom: "1rem",
                   }}
                 >
@@ -331,7 +331,7 @@ export default async function RetreatPage() {
                 <div
                   key={i}
                   className="py-7"
-                  style={{ borderTop: "1px solid rgba(184,144,128,0.2)" }}
+                  style={{ borderTop: "1px solid var(--border-warm)" }}
                 >
                   <h3
                     style={{
@@ -357,14 +357,14 @@ export default async function RetreatPage() {
                   </p>
                 </div>
               ))}
-              <div style={{ borderTop: "1px solid rgba(184,144,128,0.2)" }} />
+              <div style={{ borderTop: "1px solid var(--border-warm)" }} />
             </div>
 
             <div className="mt-10">
               <Link
                 href="/faq"
                 className="label-md text-[#7A6A5A] hover:text-[#3D2E22] transition-colors"
-                style={{ borderBottom: "1px solid rgba(122,106,90,0.35)", paddingBottom: "2px" }}
+                style={{ borderBottom: "1px solid var(--link-border)", paddingBottom: "2px" }}
               >
                 More questions answered
               </Link>
@@ -377,7 +377,7 @@ export default async function RetreatPage() {
       <section
         className="grain-overlay"
         style={{
-          background: "var(--color-espresso)",
+          background: "var(--cta-bg)",
           paddingTop: "var(--section)",
           paddingBottom: "var(--section)",
         }}
@@ -386,8 +386,8 @@ export default async function RetreatPage() {
           className="max-w-[1180px] mx-auto text-center"
           style={{ paddingLeft: "var(--gutter)", paddingRight: "var(--gutter)" }}
         >
-          <p className="label-sm mb-6" style={{ color: "rgba(184,144,128,0.7)" }}>
-            {dates} &nbsp;·&nbsp; {retreat.location} &nbsp;·&nbsp; {retreat.spotsRemaining} places left
+          <p className="label-sm mb-6" style={{ color: "var(--cta-accent)" }}>
+            {dates} &nbsp;·&nbsp; {retreat.location}
           </p>
           <h2
             style={{
@@ -395,7 +395,7 @@ export default async function RetreatPage() {
               fontWeight: 300,
               fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
               lineHeight: 1.05,
-              color: "#FAF7F2",
+              color: "var(--cta-text)",
               marginBottom: "2.5rem",
             }}
           >
@@ -411,8 +411,8 @@ export default async function RetreatPage() {
                 fontSize: "0.75rem",
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
-                color: "#FAF7F2",
-                borderBottom: "1px solid rgba(250,247,242,0.35)",
+                color: "var(--cta-text)",
+                borderBottom: "1px solid color-mix(in srgb, var(--cta-accent) 70%, transparent)",
                 paddingBottom: "3px",
               }}
             >

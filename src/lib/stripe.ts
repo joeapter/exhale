@@ -1,7 +1,5 @@
 import Stripe from "stripe";
 
-let stripeClient: Stripe | null = null;
-
 export function isStripeConfigured() {
   return Boolean(
     process.env.STRIPE_SECRET_KEY &&
@@ -17,11 +15,9 @@ export function getStripeSecretKey() {
 }
 
 export function getStripe() {
-  if (!stripeClient) {
-    stripeClient = new Stripe(getStripeSecretKey(), { typescript: true });
-  }
-
-  return stripeClient;
+  return new Stripe(getStripeSecretKey(), {
+    httpClient: Stripe.createFetchHttpClient(),
+  });
 }
 
 export function getStripePublishableKey() {
@@ -32,21 +28,7 @@ export function getStripePublishableKey() {
   );
 }
 
-export function getSiteUrl() {
-  if (process.env.NEXT_PUBLIC_URL) {
-    return process.env.NEXT_PUBLIC_URL.replace(/\/$/, "");
-  }
-
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
-
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-
-  return "http://localhost:3000";
-}
+export { getSiteUrl } from "@/lib/site-url";
 
 type StripeFxQuote = {
   id: string;

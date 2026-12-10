@@ -36,11 +36,10 @@ export default function ContactForm() {
     fontFamily: "Jost, system-ui, sans-serif",
     fontWeight: 300 as const,
     fontSize: "0.9375rem",
-    background: "transparent",
-    border: "none",
-    borderBottom: "1px solid rgba(184,144,128,0.45)",
+    background: "var(--field-bg-light)",
+    border: "1px solid var(--border-warm)",
     color: "var(--color-espresso)",
-    padding: "0.625rem 0",
+    padding: "0.75rem",
     width: "100%",
     outline: "none",
     borderRadius: 0,
@@ -99,10 +98,11 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
-      <div className="grid grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
         <div>
-          <label style={labelStyle}>Your name *</label>
+          <label htmlFor="contact-name" style={labelStyle}>Your name *</label>
           <input
+            id="contact-name"
             name="name"
             value={form.name}
             onChange={handleChange}
@@ -112,8 +112,9 @@ export default function ContactForm() {
           />
         </div>
         <div>
-          <label style={labelStyle}>Email address *</label>
+          <label htmlFor="contact-email" style={labelStyle}>Email address *</label>
           <input
+            id="contact-email"
             name="email"
             type="email"
             value={form.email}
@@ -126,8 +127,9 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label style={labelStyle}>Subject</label>
+        <label htmlFor="contact-subject" style={labelStyle}>Subject</label>
         <select
+          id="contact-subject"
           name="subject"
           value={form.subject}
           onChange={handleChange}
@@ -143,8 +145,9 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label style={labelStyle}>Your message *</label>
+        <label htmlFor="contact-message" style={labelStyle}>Your message *</label>
         <textarea
+          id="contact-message"
           name="message"
           value={form.message}
           onChange={handleChange}
@@ -178,7 +181,7 @@ export default function ContactForm() {
           fontSize: "0.75rem",
           letterSpacing: "0.18em",
           background: "var(--color-espresso)",
-          color: "#FAF7F2",
+          color: "var(--color-warm-white)",
           border: "none",
           cursor: status === "loading" ? "not-allowed" : "pointer",
         }}

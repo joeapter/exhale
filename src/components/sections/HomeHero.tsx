@@ -8,10 +8,16 @@ export default function HomeHero({
   retreatEyebrow,
   hasUpcomingRetreat,
   heroImage,
+  titleLine1,
+  titleLine2,
+  body,
 }: {
   retreatEyebrow: string;
   hasUpcomingRetreat: boolean;
   heroImage: string;
+  titleLine1: string;
+  titleLine2: string;
+  body: string;
 }) {
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -19,21 +25,26 @@ export default function HomeHero({
     const el = contentRef.current;
     if (!el) return;
     const children = Array.from(el.children) as HTMLElement[];
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
+
     children.forEach((child, i) => {
       child.style.opacity = "0";
       child.style.transform = "translateY(18px)";
-      setTimeout(() => {
+      const timeout = setTimeout(() => {
         child.style.transition = `opacity 1.4s cubic-bezier(0.25,0.46,0.45,0.94) ${i * 160}ms, transform 1.4s cubic-bezier(0.25,0.46,0.45,0.94) ${i * 160}ms`;
         child.style.opacity = "1";
         child.style.transform = "translateY(0)";
       }, 200 + i * 160);
+      timeouts.push(timeout);
     });
+
+    return () => timeouts.forEach(clearTimeout);
   }, []);
 
   return (
     <section
       className="relative min-h-screen flex flex-col justify-end overflow-hidden"
-      aria-label="EXHALE — Desert escape for women"
+      aria-label="EXHALE — Forest escape for women"
     >
       {/* ── Hero image background ── */}
       <div className="absolute inset-0" aria-hidden>
@@ -49,8 +60,7 @@ export default function HomeHero({
         <div
           className="absolute inset-0"
           style={{
-            background:
-              "linear-gradient(180deg, rgba(20,15,10,0.08) 0%, rgba(20,15,10,0.2) 52%, rgba(20,15,10,0.58) 100%)",
+            background: "var(--hero-overlay)",
           }}
         />
       </div>
@@ -69,7 +79,7 @@ export default function HomeHero({
           {/* Eyebrow */}
           <p
             className="label-sm mb-10"
-            style={{ color: "rgba(228,210,185,0.65)" }}
+            style={{ color: "var(--soft-fire-glow, rgba(228,210,185,0.75))" }}
           >
             {retreatEyebrow}
           </p>
@@ -82,20 +92,20 @@ export default function HomeHero({
               fontSize: "clamp(4rem, 10vw, 8.5rem)",
               lineHeight: 0.95,
               letterSpacing: "-0.025em",
-              color: "#FAF7F2",
+              color: "var(--color-warm-white)",
               marginBottom: "clamp(1.5rem, 3vw, 2.5rem)",
             }}
           >
-            Exhale.
+            {titleLine1}
             <br />
             <em
               style={{
                 fontStyle: "italic",
                 fontWeight: 300,
-                color: "rgba(250,247,242,0.82)",
+                color: "rgba(243,237,226,0.86)",
               }}
             >
-              Finally.
+              {titleLine2}
             </em>
           </h1>
 
@@ -105,15 +115,13 @@ export default function HomeHero({
               fontFamily: "Jost, system-ui, sans-serif",
               fontWeight: 300,
               fontSize: "clamp(0.875rem, 1.4vw, 1rem)",
-              color: "rgba(240,224,200,0.72)",
+              color: "rgba(243,237,226,0.82)",
               lineHeight: 1.85,
               maxWidth: "36ch",
               marginBottom: "clamp(2rem, 4vw, 3rem)",
             }}
           >
-            A women-only desert escape.
-            Two nights of real rest, beautiful food,
-            and open sky.
+            {body}
           </p>
 
           {/* CTA pair */}
@@ -126,8 +134,8 @@ export default function HomeHero({
                 fontSize: "0.75rem",
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
-                color: "#FAF7F2",
-                borderBottom: "1px solid rgba(250,247,242,0.35)",
+                color: "var(--color-warm-white)",
+                borderBottom: "1px solid color-mix(in srgb, var(--muted-gold, #B89080) 70%, transparent)",
                 paddingBottom: "3px",
                 transition: "border-color 0.3s ease",
               }}
@@ -140,7 +148,7 @@ export default function HomeHero({
                 fontFamily: "Jost, system-ui, sans-serif",
                 fontWeight: 300,
                 fontSize: "0.8125rem",
-                color: "rgba(240,224,200,0.5)",
+                color: "rgba(243,237,226,0.66)",
                 letterSpacing: "0.05em",
                 transition: "color 0.3s ease",
               }}
@@ -161,7 +169,7 @@ export default function HomeHero({
           style={{
             width: "1px",
             height: "3.5rem",
-            background: "linear-gradient(180deg, transparent 0%, rgba(250,247,242,0.3) 100%)",
+            background: "linear-gradient(180deg, transparent 0%, rgba(243,237,226,0.38) 100%)",
             animation: "softDrift 3s ease-in-out infinite",
           }}
         />

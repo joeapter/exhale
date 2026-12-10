@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { formatCurrency } from "@/lib/utils";
 import ExpensesClient, { type ExpenseRow, type RetreatOption } from "./ExpensesClient";
+import ReceiptQueue from "@/components/admin/ReceiptQueue";
 
 export default async function AdminExpensesPage() {
   const session = await getAdminSession();
@@ -127,6 +128,10 @@ export default async function AdminExpensesPage() {
       </div>
 
       <ExpensesClient expenses={expenseRows} retreats={retreatOptions} />
+
+      <div style={{ marginTop: "3rem", paddingTop: "2.5rem", borderTop: "1px solid rgba(184,144,128,0.2)" }}>
+        <ReceiptQueue retreats={retreatOptions} />
+      </div>
     </div>
   );
 }

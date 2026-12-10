@@ -1,22 +1,16 @@
-const experiences = [
-  {
-    number: "01",
-    title: "The Place",
-    body: "Noor Glamping sits in the desert of southern Israel — luxury furnished tents, air conditioning, hammocks, plunge pools, dock by the stream, and breathtaking views.",
-  },
-  {
-    number: "02",
-    title: "The Food",
-    body: "Nourishing, freshly made on site, with the highest kashrus standards. We eat together slowly — under the sky.",
-  },
-  {
-    number: "03",
-    title: "The Experience",
-    body: "A variety of soul stirring workshops on Hisboddedus (perfect desert setting,) journaling, therapeutic art class, yoga, holistic body treatments, cozy bonfire Kumzits, DJ dance party under the sky.",
-  },
-];
+type Experience = { number: string; title: string; body: string };
 
-export default function HomeExperience() {
+export default function HomeExperience({
+  eyebrow,
+  titleLine1,
+  titleLine2,
+  experiences,
+}: {
+  eyebrow: string;
+  titleLine1: string;
+  titleLine2: string;
+  experiences: Experience[];
+}) {
   return (
     <section
       style={{
@@ -34,7 +28,7 @@ export default function HomeExperience() {
           <div className="md:col-span-7">
             <div className="flex items-center gap-3 mb-7">
               <span className="h-px w-5 block" style={{ background: "var(--color-clay)", opacity: 0.5 }} />
-              <span className="label-sm text-[#B89080]">What to expect</span>
+              <span className="label-sm theme-text-clay">{eyebrow}</span>
             </div>
             <h2
               style={{
@@ -45,9 +39,9 @@ export default function HomeExperience() {
                 color: "var(--color-espresso)",
               }}
             >
-              Everything considered.
+              {titleLine1}
               <br />
-              <em style={{ fontStyle: "italic" }}>Nothing required of you.</em>
+              <em style={{ fontStyle: "italic" }}>{titleLine2}</em>
             </h2>
           </div>
         </div>
@@ -57,10 +51,10 @@ export default function HomeExperience() {
             <div
               key={item.number}
               className="grid md:grid-cols-12 py-9"
-              style={{ borderTop: "1px solid rgba(184,144,128,0.2)" }}
+              style={{ borderTop: "1px solid var(--border-warm)" }}
             >
               <div className="md:col-span-1 mb-3 md:mb-0">
-                <span className="label-sm text-[#C9BAA8]" style={{ letterSpacing: "0.08em" }}>
+                <span className="label-sm theme-text-stone" style={{ letterSpacing: "0.08em" }}>
                   {item.number}
                 </span>
               </div>
@@ -92,7 +86,7 @@ export default function HomeExperience() {
               </div>
             </div>
           ))}
-          <div style={{ borderTop: "1px solid rgba(184,144,128,0.2)" }} />
+          <div style={{ borderTop: "1px solid var(--border-warm)" }} />
         </div>
       </div>
     </section>

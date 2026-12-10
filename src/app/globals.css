@@ -19,6 +19,24 @@
   --color-candle:      #C8845A;
   --color-warm-white:  #FDFAF6;
 
+  /* Semantic surfaces */
+  --page-hero-bg:       linear-gradient(160deg, #EDE4D8 0%, #E0D0BC 60%, #D4C0A8 100%);
+  --page-hero-wash:     linear-gradient(180deg, rgba(250, 245, 238, 0.5) 0%, transparent 100%);
+  --page-hero-glow:     radial-gradient(ellipse, rgba(212, 149, 106, 0.2) 0%, transparent 70%);
+  --hero-overlay:       linear-gradient(180deg, rgba(20, 15, 10, 0.08) 0%, rgba(20, 15, 10, 0.2) 52%, rgba(20, 15, 10, 0.58) 100%);
+  --image-overlay:      linear-gradient(180deg, rgba(20, 14, 8, 0.1) 0%, rgba(20, 14, 8, 0.5) 100%);
+  --overlay-dark:       rgba(61, 46, 34, 0.35);
+  --border-warm:        rgba(184, 144, 128, 0.2);
+  --border-warm-strong: rgba(184, 144, 128, 0.32);
+  --accent-line:        rgba(184, 144, 128, 0.6);
+  --surface-accent:     rgba(184, 144, 128, 0.15);
+  --surface-card:       rgba(255, 255, 255, 0.45);
+  --link-border:        rgba(122, 106, 90, 0.35);
+  --link-border-strong: rgba(61, 46, 34, 0.4);
+  --shadow-soft:        0 18px 45px rgba(61, 46, 34, 0.08);
+  --field-bg-light:     rgba(255, 255, 255, 0.45);
+  --field-bg-dark:      rgba(250, 247, 242, 0.07);
+
   /* Section rhythm */
   --section:    clamp(5.5rem, 11vw, 10rem);
   --section-sm: clamp(3rem,   6vw,  5.5rem);
@@ -27,6 +45,21 @@
   /* Easing */
   --ease-drift: cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Navigation semantic tokens ─── */
+:root {
+  --nav-top-bg:               transparent;
+  --nav-top-border:           transparent;
+  --nav-top-backdrop:         none;
+  --nav-scrolled-bg:          rgba(250, 247, 242, 0.95);
+  --nav-scrolled-border:      rgba(228, 216, 201, 0.6);
+  --nav-scrolled-backdrop:    blur(10px);
+  --nav-text:                 #3D2E22;
+  --nav-text-muted:           #7A6A5A;
+  --nav-text-subtle:          #9B8F84;
+  --nav-accent:               #B89080;
+  --nav-panel-bg:             #FAF7F2;
 }
 
 /* ─── Footer semantic tokens ─── */
@@ -41,109 +74,261 @@
 }
 
 [data-theme="forest"] {
-  --footer-bg:           #0D1210;
-  --footer-border:       rgba(122, 148, 102, 0.18);
-  --footer-text-bright:  #F5F0E8;
-  --footer-text:         #C8C0B0;
-  --footer-text-muted:   #9B9690;
-  --footer-text-dim:     #7A9466;
-  --footer-text-faint:   rgba(122, 148, 102, 0.4);
+  --footer-bg:           #1F2118;
+  --footer-border:       rgba(122, 84, 54, 0.28);
+  --footer-text-bright:  #F3EDE2;
+  --footer-text:         #DED0BC;
+  --footer-text-muted:   #BFA98E;
+  --footer-text-dim:     #B89463;
+  --footer-text-faint:   rgba(191, 169, 142, 0.55);
+}
+
+/* Archive cards can restore the desert palette inside a forest-themed site. */
+[data-theme="desert"] {
+  --color-linen:       #FAF7F2;
+  --color-sand:        #F5EFE7;
+  --color-dune:        #E8DDD0;
+  --color-stone:       #C9BAA8;
+  --color-clay:        #B89080;
+  --color-espresso:    #3D2E22;
+  --color-taupe:       #7A6A5A;
+  --color-taupe-light: #9B8F84;
+  --color-warm-white:  #FDFAF6;
+  --border-warm:        rgba(184, 144, 128, 0.2);
+  --border-warm-strong: rgba(184, 144, 128, 0.32);
+  --page-hero-bg:       linear-gradient(160deg, #EDE4D8 0%, #E0D0BC 60%, #D4C0A8 100%);
+}
+
+/* ─── Dark-section semantic tokens (HomeRetreatCTA etc.) ─── */
+:root {
+  --cta-bg:         #3D2E22;
+  --cta-text:       #FAF7F2;
+  --cta-text-muted: rgba(228, 216, 201, 0.65);
+  --cta-accent:     rgba(184, 144, 128, 0.9);
+  --cta-glow:       rgba(212, 149, 106, 0.1);
+}
+
+[data-theme="forest"] {
+  --cta-bg:         linear-gradient(180deg, #2B3323 0%, #1F2118 100%);
+  --cta-text:       #F3EDE2;
+  --cta-text-muted: rgba(222, 208, 188, 0.78);
+  --cta-accent:     #B89463;
+  --cta-glow:       rgba(201, 130, 63, 0.18);
+}
+
+/* ─── Homepage upcoming-section semantic tokens ─── */
+:root {
+  --upcoming-bg:           linear-gradient(160deg, #F5EFE7 0%, #E8DDD0 100%);
+  --upcoming-text:         #3D2E22;
+  --upcoming-text-muted:   #7A6A5A;
+  --upcoming-accent:       #B89080;
+  --upcoming-glow:         rgba(212, 149, 106, 0.18);
+}
+
+[data-theme="forest"] {
+  --upcoming-bg:           linear-gradient(155deg, #DED0BC 0%, #E8DECF 52%, #D5C3AA 100%);
+  --upcoming-text:         #322A20;
+  --upcoming-text-muted:   #6A6155;
+  --upcoming-accent:       #7A5436;
+  --upcoming-glow:         rgba(228, 183, 122, 0.34);
 }
 
 /* ─── Forest theme overrides ─── */
-/* All CSS vars cascade to children of [data-theme="forest"] */
+/* Warm twilight forest — canvas, pine, natural wood, and lantern light */
 [data-theme="forest"] {
-  /* ── Core palette ── */
-  --color-linen:       #151911;
-  --color-sand:        #1A2216;
-  --color-dune:        #20301C;
-  --color-stone:       #3A5030;
-  --color-clay:        #7A9466;
-  --color-smoke:       #0D1210;
-  --color-mist:        #121A0E;
-  --color-espresso:    #F0EBE0;
-  --color-taupe:       #B8B0A0;
-  --color-taupe-light: #9B9690;
-  --color-candle:      #C8922A;
-  --color-warm-white:  #F5F0E8;
+  /* Reference palette */
+  --forest-black:    #1F2118;
+  --deep-forest:     #2B3323;
+  --pine-green:      #3E4A34;
+  --moss-green:      #59634A;
+  --soft-moss:       #747B63;
+  --warm-linen:      #F3EDE2;
+  --canvas-cream:    #DED0BC;
+  --tent-canvas:     #BFA98E;
+  --cedar-brown:     #7A5436;
+  --bark-brown:      #4E3726;
+  --stone-taupe:     #958675;
+  --muted-gold:      #B89463;
+  --fire-amber:      #C9823F;
+  --soft-fire-glow:  #E4B77A;
+  --text-dark:       #322A20;
+  --text-muted:      #746B5F;
+  --border-warm:     rgba(122, 84, 54, 0.22);
+  --overlay-dark:    rgba(31, 33, 24, 0.42);
+
+  /* Core palette mappings */
+  --color-linen:       var(--warm-linen);
+  --color-sand:        #E8DECF;
+  --color-dune:        var(--canvas-cream);
+  --color-stone:       var(--tent-canvas);
+  --color-clay:        var(--muted-gold);
+  --color-smoke:       #E5DACB;
+  --color-mist:        #EDE5D8;
+  --color-espresso:    var(--text-dark);
+  /* Slightly darker than the reference muted tone for WCAG contrast on linen. */
+  --color-taupe:       #736A5E;
+  --color-taupe-light: var(--stone-taupe);
+  --color-candle:      var(--fire-amber);
+  --color-warm-white:  var(--warm-linen);
+
+  /* Semantic surfaces */
+  --page-hero-bg:       linear-gradient(160deg, #F3EDE2 0%, #DED0BC 62%, #BFA98E 100%);
+  --page-hero-wash:     linear-gradient(180deg, rgba(243, 237, 226, 0.72) 0%, transparent 100%);
+  --page-hero-glow:     radial-gradient(ellipse, rgba(228, 183, 122, 0.28) 0%, transparent 70%);
+  --hero-overlay:       linear-gradient(90deg, rgba(31, 33, 24, 0.55) 0%, rgba(31, 33, 24, 0.3) 45%, rgba(31, 33, 24, 0.12) 100%);
+  --image-overlay:      linear-gradient(180deg, rgba(31, 33, 24, 0.08) 0%, rgba(31, 33, 24, 0.48) 100%);
+  --border-warm-strong: rgba(122, 84, 54, 0.34);
+  --accent-line:        rgba(184, 148, 99, 0.72);
+  --surface-accent:     rgba(191, 169, 142, 0.28);
+  --surface-card:       rgba(255, 255, 255, 0.45);
+  --link-border:        rgba(122, 84, 54, 0.34);
+  --link-border-strong: rgba(78, 55, 38, 0.48);
+  --shadow-soft:        0 18px 45px rgba(31, 33, 24, 0.08);
+  --field-bg-light:     rgba(255, 255, 255, 0.45);
+  --field-bg-dark:      rgba(243, 237, 226, 0.08);
 
   /* ── Tailwind v4 extended color tokens ── */
-  /* Sand scale → dark forest backgrounds */
-  --color-sand-50:     #101410;
-  --color-sand-100:    #151911;
-  --color-sand-200:    #1A2216;
-  --color-sand-300:    #1E2B1A;
-  --color-sand-400:    #263520;
-
-  /* Dune scale → deeper forest surfaces */
-  --color-dune-100:    #1C2818;
-  --color-dune-200:    #20301C;
-  --color-dune-300:    #263820;
-  --color-dune-400:    #2E4228;
-
-  /* Stone scale → mossy forest tones */
-  --color-stone-100:   #344828;
-  --color-stone-200:   #3A5030;
-  --color-stone-300:   #506840;
-  --color-stone-400:   #6A8A54;
-
-  /* Clay scale → sage green accents */
-  --color-clay-100:    #8CAE6E;
-  --color-clay-200:    #7A9466;
-  --color-clay-300:    #688056;
-  --color-clay-400:    #566848;
+  --color-sand-50:     #F8F3EA;
+  --color-sand-100:    #F3EDE2;
+  --color-sand-200:    #E8DECF;
+  --color-sand-300:    #DED0BC;
+  --color-sand-400:    #CDBB9F;
+  --color-dune-100:    #E8DECF;
+  --color-dune-200:    #DED0BC;
+  --color-dune-300:    #CDBB9F;
+  --color-dune-400:    #BFA98E;
+  --color-stone-100:   #CBBBA7;
+  --color-stone-200:   #BFA98E;
+  --color-stone-300:   #A8957F;
+  --color-stone-400:   #958675;
+  --color-clay-100:    #D1AE7D;
+  --color-clay-200:    #B89463;
+  --color-clay-300:    #966E45;
+  --color-clay-400:    #7A5436;
 
   /* Flat colors */
-  --color-linen:       #151911;
-  --color-smoke:       #0D1210;
-  --color-candle:      #C8922A;
-  --color-warm-white:  #F5F0E8;
-  --color-mist:        #121A0E;
+  --color-linen:       var(--warm-linen);
+  --color-smoke:       #E5DACB;
+  --color-candle:      var(--fire-amber);
+  --color-warm-white:  var(--warm-linen);
+  --color-mist:        #EDE5D8;
 
-  /* Espresso scale → cream (text inverted) */
-  --color-espresso-light: #C8C0B0;
-  --color-espresso:    #F0EBE0;
-  --color-espresso-deep: #FAF6EE;
+  /* Espresso scale → bark browns */
+  --color-espresso-light: var(--bark-brown);
+  --color-espresso:       var(--text-dark);
+  --color-espresso-deep:  var(--forest-black);
 
-  /* Taupe scale → warm grays */
-  --color-taupe-light: #9B9690;
-  --color-taupe:       #B8B0A0;
-  --color-taupe-dark:  #D8D0C0;
+  /* Taupe scale → warm stone text */
+  --color-taupe-light: var(--stone-taupe);
+  --color-taupe:       var(--text-muted);
+  --color-taupe-dark:  var(--bark-brown);
+
+  /* Forest navigation stays readable over the hero image */
+  --nav-top-bg:               rgba(243, 237, 226, 0.94);
+  --nav-top-border:           rgba(122, 84, 54, 0.18);
+  --nav-top-backdrop:         blur(14px);
+  --nav-scrolled-bg:          rgba(243, 237, 226, 0.98);
+  --nav-scrolled-border:      rgba(122, 84, 54, 0.22);
+  --nav-scrolled-backdrop:    blur(14px);
+  --nav-text:                 var(--text-dark);
+  --nav-text-muted:           var(--bark-brown);
+  --nav-text-subtle:          var(--stone-taupe);
+  --nav-accent:               var(--cedar-brown);
+  --nav-panel-bg:             var(--warm-linen);
 }
 
-/* Forest grain blends better on dark with screen */
+/* Forest grain stays subtle on the light woodland surfaces */
 [data-theme="forest"] .grain-overlay::after {
-  mix-blend-mode: screen;
-  opacity: 0.04;
+  mix-blend-mode: multiply;
+  opacity: 0.025;
 }
 
 /* Forest selection color */
 [data-theme="forest"] ::selection {
-  background: rgba(122, 148, 102, 0.3);
-  color: #F0EBE0;
+  background: rgba(184, 148, 99, 0.38);
+  color: var(--forest-black);
 }
 
 /* Forest rule-soft (hardcoded rgba override) */
 [data-theme="forest"] .rule-soft {
-  background: rgba(122, 148, 102, 0.15);
+  background: var(--border-warm);
 }
 
 /* Forest form field border */
 [data-theme="forest"] .field-base {
-  border-bottom-color: rgba(122, 148, 102, 0.35);
-  color: #F0EBE0;
+  background: var(--field-bg-light);
+  border-bottom-color: var(--border-warm-strong);
+  color: var(--color-espresso);
+  padding-inline: 0.75rem;
 }
 [data-theme="forest"] .field-base:focus {
-  border-bottom-color: #7A9466;
+  border-bottom-color: var(--color-clay);
 }
 [data-theme="forest"] .field-base::placeholder {
-  color: #9B9690;
+  color: var(--color-taupe-light);
+}
+
+/* Keep legacy public-page utility colors theme-aware in forest mode */
+[data-theme="forest"] .text-\[\#B89080\] { color: var(--color-clay); }
+[data-theme="forest"] .text-\[\#C9BAA8\] { color: var(--color-stone); }
+[data-theme="forest"] .text-\[\#9B8F84\] { color: var(--color-taupe-light); }
+[data-theme="forest"] .text-\[\#7A6A5A\] { color: var(--color-taupe); }
+[data-theme="forest"] .hover\:text-\[\#B89080\]:hover { color: var(--color-candle); }
+[data-theme="forest"] .hover\:text-\[\#7A6A5A\]:hover { color: var(--color-clay); }
+[data-theme="forest"] .hover\:text-\[\#3D2E22\]:hover { color: var(--color-espresso); }
+
+/* ─── Navigation ─── */
+.site-nav {
+  background: var(--nav-top-bg);
+  border-bottom: 1px solid var(--nav-top-border);
+  -webkit-backdrop-filter: var(--nav-top-backdrop);
+  backdrop-filter: var(--nav-top-backdrop);
+}
+
+.site-nav--scrolled {
+  background: var(--nav-scrolled-bg);
+  border-bottom-color: var(--nav-scrolled-border);
+  -webkit-backdrop-filter: var(--nav-scrolled-backdrop);
+  backdrop-filter: var(--nav-scrolled-backdrop);
+}
+
+.site-nav-link {
+  color: var(--nav-text-muted);
+}
+
+.site-nav-mobile-link {
+  color: var(--nav-text);
+}
+
+.site-nav-link:hover,
+.site-nav-mobile-link:hover {
+  color: var(--nav-text);
+}
+
+.site-nav-cta {
+  color: var(--nav-text);
+  border-bottom: 1px solid color-mix(in srgb, var(--nav-accent) 55%, transparent);
+}
+
+.site-nav-cta:hover {
+  color: var(--nav-accent);
+}
+
+.site-nav-toggle-line {
+  background: var(--nav-text);
 }
 
 /* ─── Footer link hover ─── */
 .footer-link:hover       { color: var(--footer-text-bright) !important; }
 .footer-link-faint       { color: var(--footer-text-faint); }
 .footer-link-faint:hover { color: var(--footer-text-muted); }
+
+/* ─── Theme-aware text helpers ─── */
+.theme-text-clay        { color: var(--color-clay); }
+.theme-text-stone       { color: var(--color-stone); }
+.theme-text-taupe       { color: var(--color-taupe); }
+.theme-text-taupe-light { color: var(--color-taupe-light); }
+.theme-hover-espresso:hover { color: var(--color-espresso); }
 
 /* ─── Base ─── */
 *, *::before, *::after { box-sizing: border-box; }
@@ -254,7 +439,7 @@ img, video { max-width: 100%; display: block; }
 .rule-soft {
   width: 100%;
   height: 1px;
-  background: rgba(184, 144, 128, 0.18);
+  background: var(--border-warm);
   border: none;
 }
 

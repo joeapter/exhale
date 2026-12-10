@@ -2,7 +2,15 @@
 
 import { useState } from "react";
 
-export default function MailingListForm({ source = "website" }: { source?: string }) {
+export default function MailingListForm({
+  source = "website",
+  variant = "dark",
+  submitLabel = "Notify Me",
+}: {
+  source?: string;
+  variant?: "dark" | "light";
+  submitLabel?: string;
+}) {
   const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -33,9 +41,9 @@ export default function MailingListForm({ source = "website" }: { source?: strin
     fontFamily: "Jost, system-ui, sans-serif",
     fontWeight: 300,
     fontSize: "0.875rem",
-    color: "#FAF7F2",
-    background: "rgba(255,255,255,0.07)",
-    border: "1px solid rgba(255,255,255,0.15)",
+    color: variant === "light" ? "var(--color-espresso)" : "var(--footer-text-bright)",
+    background: variant === "light" ? "var(--field-bg-light)" : "var(--field-bg-dark)",
+    border: `1px solid ${variant === "light" ? "var(--border-warm-strong)" : "var(--footer-border)"}`,
     padding: "10px 14px",
     outline: "none",
     width: "100%",
@@ -49,7 +57,7 @@ export default function MailingListForm({ source = "website" }: { source?: strin
           fontStyle: "italic",
           fontWeight: 300,
           fontSize: "1.125rem",
-          color: "#E4D8C9",
+          color: variant === "light" ? "var(--color-espresso)" : "var(--footer-text)",
           lineHeight: 1.6,
         }}
       >
@@ -90,8 +98,13 @@ export default function MailingListForm({ source = "website" }: { source?: strin
             fontSize: "0.75rem",
             letterSpacing: "0.16em",
             textTransform: "uppercase",
-            color: "#3D2E22",
-            background: status === "loading" ? "#9B8F84" : "#E4D8C9",
+            color: variant === "light" ? "var(--color-warm-white)" : "var(--footer-bg)",
+            background:
+              status === "loading"
+                ? "var(--color-taupe-light)"
+                : variant === "light"
+                  ? "var(--color-espresso)"
+                  : "var(--footer-text)",
             border: "none",
             padding: "10px 20px",
             cursor: status === "loading" ? "not-allowed" : "pointer",
@@ -100,7 +113,7 @@ export default function MailingListForm({ source = "website" }: { source?: strin
             transition: "background 0.2s",
           }}
         >
-          {status === "loading" ? "..." : "Notify Me"}
+          {status === "loading" ? "..." : submitLabel}
         </button>
       </div>
       {status === "error" && (
@@ -110,7 +123,7 @@ export default function MailingListForm({ source = "website" }: { source?: strin
             fontFamily: "Jost, system-ui, sans-serif",
             fontWeight: 300,
             fontSize: "0.8125rem",
-            color: "#C9A898",
+            color: "var(--cta-accent)",
           }}
         >
           {errorMsg}

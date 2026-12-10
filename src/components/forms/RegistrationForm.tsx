@@ -142,7 +142,7 @@ export default function RegistrationForm({ retreat }: { retreat: Retreat }) {
 
   function getPackageImages(pkg: Package) {
     if (pkg.images && pkg.images.length > 0) return pkg.images;
-    return ["/assets/desert-glamping-at-sunset.png"];
+    return ["/assets/forest-escape-hero.png"];
   }
 
   function getActiveImageIndex(pkg: Package) {
@@ -403,11 +403,6 @@ export default function RegistrationForm({ retreat }: { retreat: Retreat }) {
                         {isSoldOut && (
                           <span className="label-sm" style={{ color: "var(--color-taupe-light)" }}>
                             Sold out
-                          </span>
-                        )}
-                        {!isSoldOut && p.available <= 2 && (
-                          <span className="label-sm" style={{ color: "var(--color-candle)" }}>
-                            {p.available} remaining
                           </span>
                         )}
                       </div>

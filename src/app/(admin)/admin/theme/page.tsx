@@ -24,13 +24,13 @@ const themes = [
   {
     id: "forest" as Theme,
     name: "Forest",
-    subtitle: "Dark forest retreat",
+    subtitle: "Warm twilight forest",
     description:
-      "Deep canopy greens, amber string lights, and warm cream. The palette of Exhale North.",
-    swatches: ["#151911", "#20301C", "#3A5030", "#7A9466", "#C8922A", "#F0EBE0"],
+      "Deep pine, warm canvas, natural wood, and lantern light. The palette of Exhale North.",
+    swatches: ["#1F2118", "#3E4A34", "#59634A", "#DED0BC", "#7A5436", "#B89463"],
     preview: {
-      bg: "#151911", surface: "#1A2216", accent: "#C8922A",
-      text: "#F0EBE0", muted: "#B8B0A0", border: "rgba(122,148,102,0.2)",
+      bg: "#F3EDE2", surface: "#DED0BC", accent: "#B89463",
+      text: "#322A20", muted: "#746B5F", border: "rgba(122,84,54,0.22)",
     },
   },
 ];
@@ -232,7 +232,7 @@ function ImageSlotCard({ slot, currentUrl, onSave }: {
           <p className="mt-2 text-xs" style={{ fontFamily: "Jost", color: "#B05A3A" }}>{error}</p>
         )}
         {saved && preview !== currentUrl && (
-          <p className="mt-2 label-sm" style={{ color: "#7A9466" }}>Saved</p>
+          <p className="mt-2 label-sm" style={{ color: "#B89463" }}>Saved</p>
         )}
       </div>
     </div>
@@ -270,7 +270,7 @@ function ImageManager() {
   }
 
   // Group slots by page/location
-  const homeSlots    = IMAGE_SLOTS.filter(s => s.key.startsWith("hero_home") || s.key === "atmosphere_home");
+  const homeSlots    = IMAGE_SLOTS.filter(s => s.key.startsWith("hero_home") || s.key === "atmosphere_home" || s.key === "intro_home");
   const retreatSlots = IMAGE_SLOTS.filter(s => s.key === "hero_retreat" || s.key.startsWith("gallery"));
   const globalSlots  = IMAGE_SLOTS.filter(s => s.key === "logo_footer");
 

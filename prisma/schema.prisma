@@ -64,6 +64,15 @@ model Retreat {
   heroImage      String?
   images         RetreatImage[]
 
+  // Past retreat archive snapshot
+  archivePublished Boolean      @default(false)
+  archiveTheme     String       @default("desert")
+  archiveHeroImage String?
+  archiveSummary   String?      @db.Text
+  archiveQuote     String?      @db.Text
+  archiveQuoteName String?
+  archiveMedia     Json?
+
   // Packages
   packages       RetreatPackage[]
 
@@ -72,6 +81,7 @@ model Retreat {
   registrations  Registration[]
   rooms          Room[]
   expenses       Expense[]
+  budget         RetreatBudget?
 
   // Meta
   seoTitle       String?
@@ -416,16 +426,74 @@ model SiteSettings {
 // ─────────────────────────────────────────────────────
 
 model Expense {
-  id          String   @id @default(cuid())
-  retreatId   String?
-  retreat     Retreat? @relation(fields: [retreatId], references: [id], onDelete: SetNull)
-  description String
-  amount      Int      // agorot
-  category    String?
-  date        DateTime @default(now())
-  notes       String?  @db.Text
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id             String          @id @default(cuid())
+  retreatId      String?
+  retreat        Retreat?        @relation(fields: [retreatId], references: [id], onDelete: SetNull)
+  description    String
+  amount         Int             // agorot
+  category       String?
+  date           DateTime        @default(now())
+  notes          String?         @db.Text
+  receiptId      String?         @unique
+  receipt        PendingReceipt? @relation(fields: [receiptId], references: [id], onDelete: SetNull)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
 
   @@map("expenses")
+}
+
+// ─────────────────────────────────────────────────────
+// PENDING RECEIPTS
+// ─────────────────────────────────────────────────────
+
+model PendingReceipt {
+  id           String               @id @default(cuid())
+  imageUrl     String
+  thumbnailUrl String?
+  notes        String?              @db.Text
+  status       PendingReceiptStatus @default(UNREVIEWED)
+  expense      Expense?
+  uploadedAt   DateTime             @default(now())
+  reviewedAt   DateTime?
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  @@map("pending_receipts")
+}
+
+enum PendingReceiptStatus {
+  UNREVIEWED
+  ALLOCATED
+  DISMISSED
+}
+
+// ─────────────────────────────────────────────────────
+// RETREAT BUDGET & PROFITABILITY
+// ─────────────────────────────────────────────────────
+
+model RetreatBudget {
+  id                 String              @id @default(cuid())
+  retreatId          String              @unique
+  retreat            Retreat             @relation(fields: [retreatId], references: [id], onDelete: Cascade)
+  hotelBuyout        Int                 @default(0)  // agorot
+  foodBudget         Int                 @default(0)  // agorot
+  decorBudget        Int                 @default(0)  // agorot
+  miscBudget         Int                 @default(0)  // agorot
+  notes              String?             @db.Text
+  facilitatorCosts   BudgetFacilitator[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  @@map("retreat_budgets")
+}
+
+model BudgetFacilitator {
+  id            String        @id @default(cuid())
+  budgetId      String
+  budget        RetreatBudget @relation(fields: [budgetId], references: [id], onDelete: Cascade)
+  name          String
+  cost          Int           // agorot
+  createdAt     DateTime      @default(now())
+
+  @@map("budget_facilitators")
 }

@@ -6,8 +6,9 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/facilitators" },
   title: "Facilitators",
-  description: "Meet the women leading and holding space at the EXHALE desert retreat.",
+  description: "Meet the women leading and holding space at EXHALE.",
 };
 
 export default async function FacilitatorsPage() {
@@ -22,7 +23,7 @@ export default async function FacilitatorsPage() {
       <section
         className="relative overflow-hidden"
         style={{
-          background: "linear-gradient(160deg, #EDE4D8 0%, #E0D0BC 60%, #D4C0A8 100%)",
+          background: "var(--page-hero-bg)",
           paddingTop: "calc(var(--section) + 4rem)",
           paddingBottom: "var(--section)",
         }}
@@ -35,7 +36,7 @@ export default async function FacilitatorsPage() {
               left: 0,
               right: 0,
               height: "50%",
-              background: "linear-gradient(180deg, rgba(250,245,238,0.5) 0%, transparent 100%)",
+              background: "var(--page-hero-wash)",
             }}
           />
           <div
@@ -46,7 +47,7 @@ export default async function FacilitatorsPage() {
               width: "35%",
               height: "60%",
               borderRadius: "50%",
-              background: "radial-gradient(ellipse, rgba(212,149,106,0.18) 0%, transparent 70%)",
+              background: "var(--page-hero-glow)",
               filter: "blur(60px)",
             }}
           />
@@ -57,7 +58,7 @@ export default async function FacilitatorsPage() {
           style={{ paddingLeft: "var(--gutter)", paddingRight: "var(--gutter)" }}
         >
           <div className="flex items-center gap-3 mb-7">
-            <span className="h-px w-5 block" style={{ background: "rgba(184,144,128,0.6)" }} />
+            <span className="h-px w-5 block" style={{ background: "var(--accent-line)" }} />
             <span className="label-sm text-[#B89080]">The People</span>
           </div>
           <h1
@@ -67,7 +68,7 @@ export default async function FacilitatorsPage() {
               fontSize: "clamp(3rem, 7vw, 6rem)",
               lineHeight: 1.0,
               letterSpacing: "-0.02em",
-              color: "#3D2E22",
+              color: "var(--color-espresso)",
             }}
           >
             Meet Our
@@ -119,7 +120,7 @@ export default async function FacilitatorsPage() {
                   key={f.id}
                   className="py-16 grid md:grid-cols-12 gap-10 md:gap-16 items-start"
                   style={{
-                    borderTop: i === 0 ? "none" : "1px solid rgba(184,144,128,0.2)",
+                    borderTop: i === 0 ? "none" : "1px solid var(--border-warm)",
                   }}
                 >
                   {/* Photo column */}
@@ -146,7 +147,7 @@ export default async function FacilitatorsPage() {
                         style={{
                           width: "100%",
                           paddingBottom: "120%",
-                          background: "linear-gradient(160deg, #E8DDD0 0%, #D4C0A8 100%)",
+                          background: "var(--page-hero-bg)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",

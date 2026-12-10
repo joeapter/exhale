@@ -98,6 +98,7 @@ export default function EditRetreatForm({ retreat }: { retreat: Retreat }) {
   const [packages, setPackages] = useState<Package[]>(
     retreat.packages.map((p) => ({ ...p, images: p.images ?? [] }))
   );
+  const [addingPackage, setAddingPackage] = useState(false);
 
   function set(key: string, value: string) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -135,6 +136,31 @@ export default function EditRetreatForm({ retreat }: { retreat: Retreat }) {
       setError("Image upload failed. Please try again.");
     } finally {
       setUploadingFor(null);
+    }
+  }
+
+  async function addPackage() {
+    setAddingPackage(true);
+    try {
+      const res = await fetch(`/api/admin/retreats/${retreat.id}/packages`, { method: "POST" });
+      if (!res.ok) throw new Error("Failed to add");
+      const pkg = await res.json();
+      setPackages((prev) => [...prev, { ...pkg, images: pkg.images ?? [] }]);
+    } catch {
+      setError("Failed to add accommodation option.");
+    } finally {
+      setAddingPackage(false);
+    }
+  }
+
+  async function deletePackage(pkgId: string) {
+    const res = await fetch(`/api/admin/retreats/${retreat.id}/packages`, {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ packageId: pkgId }),
+    });
+    if (res.ok) {
+      setPackages((prev) => prev.filter((p) => p.id !== pkgId));
     }
   }
 
@@ -292,13 +318,55 @@ export default function EditRetreatForm({ retreat }: { retreat: Retreat }) {
       </section>
 
       {/* Packages */}
-      {packages.length > 0 && (
-        <section>
-          <p className="label-sm text-[#9B8F84] mb-5">Accommodation Packages</p>
+      <section>
+        <div className="flex items-center justify-between mb-5">
+          <p className="label-sm text-[#9B8F84]">Accommodation Options</p>
+          <button
+            type="button"
+            onClick={addPackage}
+            disabled={addingPackage}
+            style={{
+              fontFamily: "Jost",
+              fontWeight: 400,
+              fontSize: "0.7rem",
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              border: "1px solid rgba(184,144,128,0.5)",
+              color: "var(--color-taupe)",
+              background: "transparent",
+              padding: "0.4rem 0.875rem",
+              cursor: addingPackage ? "wait" : "pointer",
+              opacity: addingPackage ? 0.6 : 1,
+            }}
+          >
+            {addingPackage ? "Adding…" : "+ Add Option"}
+          </button>
+        </div>
+        {packages.length > 0 && (
           <div className="space-y-6">
             {packages.map((pkg) => (
               <div key={pkg.id} className="p-5 space-y-5" style={{ border: "1px solid rgba(228,216,201,0.8)", background: "#FDFAF6" }}>
-                <p className="label-sm text-[#C9BAA8]">{pkg.name || `Package`}</p>
+                <div className="flex items-center justify-between">
+                  <p className="label-sm text-[#C9BAA8]">{pkg.name || `Option`}</p>
+                  <button
+                    type="button"
+                    onClick={() => deletePackage(pkg.id)}
+                    style={{
+                      fontFamily: "Jost",
+                      fontWeight: 300,
+                      fontSize: "0.7rem",
+                      letterSpacing: "0.1em",
+                      textTransform: "uppercase",
+                      border: "none",
+                      background: "none",
+                      color: "var(--color-taupe-light)",
+                      cursor: "pointer",
+                      opacity: 0.7,
+                    }}
+                  >
+                    Remove
+                  </button>
+                </div>
 
                 {/* Name row */}
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -437,8 +505,8 @@ export default function EditRetreatForm({ retreat }: { retreat: Retreat }) {
               </div>
             ))}
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
       {error && (
         <p style={{ fontFamily: "Jost", fontWeight: 300, fontSize: "0.875rem", color: "var(--color-candle)" }}>{error}</p>

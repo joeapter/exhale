@@ -4,8 +4,9 @@ import { prisma } from "@/lib/prisma";
 import { retreatNights, formatCurrency } from "@/lib/utils";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/retreats" },
   title: "Retreats",
-  description: "Upcoming EXHALE desert retreats. Limited places available.",
+  description: "Upcoming EXHALE escapes for women. Limited places available.",
 };
 
 export default async function RetreatsPage() {
@@ -24,7 +25,7 @@ export default async function RetreatsPage() {
       <section
         className="relative overflow-hidden"
         style={{
-          background: "linear-gradient(160deg, #EDE4D8 0%, #E0D0BC 60%, #D0BCA4 100%)",
+          background: "var(--page-hero-bg)",
           paddingTop: "calc(var(--section) + 4rem)",
           paddingBottom: "var(--section)",
         }}
@@ -32,7 +33,7 @@ export default async function RetreatsPage() {
         <div className="absolute inset-0 grain-overlay" aria-hidden>
           <div
             className="absolute top-0 left-0 right-0"
-            style={{ height: "50%", background: "linear-gradient(180deg, rgba(250,245,238,0.5) 0%, transparent 100%)" }}
+            style={{ height: "50%", background: "var(--page-hero-wash)" }}
           />
         </div>
 
@@ -41,7 +42,7 @@ export default async function RetreatsPage() {
           style={{ paddingLeft: "var(--gutter)", paddingRight: "var(--gutter)" }}
         >
           <div className="flex items-center gap-3 mb-7">
-            <span className="h-px w-5 block" style={{ background: "rgba(184,144,128,0.6)" }} />
+            <span className="h-px w-5 block" style={{ background: "var(--accent-line)" }} />
             <span className="label-sm text-[#B89080]">Upcoming</span>
           </div>
           <h1
@@ -51,7 +52,7 @@ export default async function RetreatsPage() {
               fontSize: "clamp(3rem, 7vw, 6rem)",
               lineHeight: 1.0,
               letterSpacing: "-0.02em",
-              color: "#3D2E22",
+              color: "var(--color-espresso)",
             }}
           >
             Upcoming
@@ -120,7 +121,7 @@ export default async function RetreatsPage() {
                     style={{
                       paddingTop: "3.5rem",
                       paddingBottom: "3.5rem",
-                      borderTop: "1px solid rgba(184,144,128,0.2)",
+                      borderTop: "1px solid var(--border-warm)",
                     }}
                   >
                     {/* Date */}
@@ -175,11 +176,6 @@ export default async function RetreatsPage() {
                       <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-4">
                         <span className="label-sm text-[#9B8F84]">{nights} nights</span>
                         <span className="label-sm text-[#9B8F84]">Up to {retreat.capacity} women</span>
-                        {!isSoldOut && retreat.spotsRemaining <= 5 && (
-                          <span className="label-sm" style={{ color: "var(--color-candle)" }}>
-                            {retreat.spotsRemaining} places left
-                          </span>
-                        )}
                         {isSoldOut && (
                           <span className="label-sm" style={{ color: "var(--color-taupe-light)" }}>
                             Sold out
@@ -219,7 +215,7 @@ export default async function RetreatsPage() {
                               letterSpacing: "0.2em",
                               textTransform: "uppercase",
                               color: "var(--color-espresso)",
-                              borderBottom: "1px solid rgba(61,46,34,0.4)",
+                              borderBottom: "1px solid var(--link-border-strong)",
                               paddingBottom: "2px",
                             }}
                           >
@@ -243,7 +239,7 @@ export default async function RetreatsPage() {
                   </div>
                 );
               })}
-              <div style={{ borderTop: "1px solid rgba(184,144,128,0.2)" }} />
+              <div style={{ borderTop: "1px solid var(--border-warm)" }} />
             </div>
           )}
         </div>

@@ -1,7 +1,13 @@
 import Image from "next/image";
 import { getSiteImage } from "@/lib/site-images";
 
-export default async function HomeAtmosphere() {
+export default async function HomeAtmosphere({
+  titleLine1,
+  titleLine2,
+}: {
+  titleLine1: string;
+  titleLine2: string;
+}) {
   const src = await getSiteImage("atmosphere_home");
 
   return (
@@ -19,7 +25,7 @@ export default async function HomeAtmosphere() {
         <div
           className="absolute inset-0"
           style={{
-            background: "linear-gradient(180deg, rgba(20,14,8,0.1) 0%, rgba(20,14,8,0.5) 100%)",
+            background: "var(--image-overlay)",
           }}
           aria-hidden
         />
@@ -33,13 +39,13 @@ export default async function HomeAtmosphere() {
                 fontWeight: 300,
                 fontSize: "clamp(2rem, 5vw, 4.5rem)",
                 lineHeight: 1.1,
-                color: "#FAF7F2",
+                color: "var(--color-warm-white)",
                 letterSpacing: "-0.01em",
               }}
             >
-              Noor Glamping
+              {titleLine1}
               <br />
-              <em style={{ fontStyle: "italic", opacity: 0.85 }}>Desert. South Israel.</em>
+              <em style={{ fontStyle: "italic", opacity: 0.85 }}>{titleLine2}</em>
             </h2>
           </div>
         </div>

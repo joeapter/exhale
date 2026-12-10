@@ -54,7 +54,7 @@ export default function HomeTestimonials() {
                 className="h-px w-5 block"
                 style={{ background: "var(--color-clay)", opacity: 0.5 }}
               />
-              <span className="label-sm text-[#B89080]">In their words</span>
+              <span className="label-sm theme-text-clay">In their words</span>
             </div>
             <h2
               style={{
@@ -75,7 +75,7 @@ export default function HomeTestimonials() {
             <figure
               className="md:col-span-7 md:col-start-6"
               style={{
-                borderLeft: "1px solid rgba(184,144,128,0.35)",
+                borderLeft: "1px solid var(--border-warm-strong)",
                 paddingLeft: "clamp(1.5rem, 4vw, 4rem)",
               }}
             >
@@ -107,14 +107,14 @@ export default function HomeTestimonials() {
               >
                 {featured.quote}
               </blockquote>
-              <figcaption className="label-sm text-[#9B8F84]">{featured.name}</figcaption>
+              <figcaption className="label-sm theme-text-taupe-light">{featured.name}</figcaption>
             </figure>
           )}
         </div>
 
         <div
           className="grid md:grid-cols-2"
-          style={{ borderTop: "1px solid rgba(184,144,128,0.28)" }}
+          style={{ borderTop: "1px solid var(--border-warm)" }}
         >
           {supporting.map((testimonial, index) => (
             <figure
@@ -127,7 +127,7 @@ export default function HomeTestimonials() {
                     : "md:pr-[clamp(2rem,4vw,4rem)]"
               }`}
               style={{
-                borderBottom: "1px solid rgba(184,144,128,0.28)",
+                borderBottom: "1px solid var(--border-warm)",
               }}
             >
               <blockquote
@@ -143,7 +143,7 @@ export default function HomeTestimonials() {
               >
                 &ldquo;{testimonial.quote}&rdquo;
               </blockquote>
-              <figcaption className="label-sm text-[#9B8F84]">{testimonial.name}</figcaption>
+              <figcaption className="label-sm theme-text-taupe-light">{testimonial.name}</figcaption>
             </figure>
           ))}
         </div>

@@ -6,7 +6,7 @@ import { getSiteUrl, getStripe, getUsdQuoteForIls } from "@/lib/stripe";
 import { revalidateRetreatPages } from "@/lib/retreat-cache";
 import { sendPaymentConfirmation, sendPaymentNotification } from "@/lib/email";
 
-const INITIAL_PAYMENT_MINUTES = 60;
+const INITIAL_PAYMENT_HOURS = 6;
 const BALANCE_PAYMENT_HOURS = 4;
 
 export type SupportedPaymentCurrency = "ILS" | "USD";
@@ -60,7 +60,7 @@ export async function createOneTimePaymentLink({
   const duration =
     kind === "BALANCE"
       ? BALANCE_PAYMENT_HOURS * 60 * 60 * 1000
-      : INITIAL_PAYMENT_MINUTES * 60 * 1000;
+      : INITIAL_PAYMENT_HOURS * 60 * 60 * 1000;
 
   return prisma.paymentLink.create({
     data: {
@@ -95,7 +95,7 @@ async function restoreInventoryInTransaction(
     data: {
       inventoryStatus: "RELEASED",
       holdExpiresAt: null,
-      status: "CANCELED",
+      // status stays PENDING — registration stays visible for manual follow-up
     },
   });
 
@@ -268,6 +268,7 @@ export async function createCheckoutSessionForPaymentLink(
       customer: customerId,
       client_reference_id: registration.id,
       payment_method_types: ["card"],
+      wallet_options: { link: { display: "never" } },
       line_items: [
         {
           price_data: {

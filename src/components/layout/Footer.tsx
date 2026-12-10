@@ -80,7 +80,7 @@ export default async function Footer() {
                 color: "var(--footer-text-muted)",
               }}
             >
-              RETREAT FOR WOMEN
+              FOREST RETREAT FOR WOMEN
             </p>
             <p
               style={{
@@ -113,8 +113,10 @@ export default async function Footer() {
                   { href: "/", label: "Home" },
                   { href: "/about", label: "About" },
                   { href: "/retreat", label: "Retreat" },
+                  { href: "/past-retreats", label: "Past Retreats" },
                   { href: "/facilitators", label: "Facilitators" },
                   { href: "/kashrus", label: "Kashrus" },
+                  { href: "/guides", label: "Guides" },
                   { href: "/faq", label: "FAQ" },
                 ].map((link) => (
                   <li key={link.href}>

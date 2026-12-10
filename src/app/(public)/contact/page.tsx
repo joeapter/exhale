@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/forms/ContactForm";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description: "Reach out to the EXHALE team. We're here for questions, collaborations, and waitlist inquiries.",
 };
@@ -13,13 +14,13 @@ export default function ContactPage() {
       <section
         className="relative overflow-hidden"
         style={{
-          background: "linear-gradient(160deg, #EDE4D8 0%, #E0D0BC 60%, #D4C0A8 100%)",
+          background: "var(--page-hero-bg)",
           paddingTop: "calc(var(--section) + 4rem)",
           paddingBottom: "var(--section)",
         }}
       >
         <div className="absolute inset-0 grain-overlay" aria-hidden>
-          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "60%", background: "linear-gradient(180deg, rgba(250,245,238,0.5) 0%, transparent 100%)" }} />
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "60%", background: "var(--page-hero-wash)" }} />
         </div>
 
         <div
@@ -27,7 +28,7 @@ export default function ContactPage() {
           style={{ paddingLeft: "var(--gutter)", paddingRight: "var(--gutter)" }}
         >
           <div className="flex items-center gap-3 mb-7">
-            <span className="h-px w-5 block" style={{ background: "rgba(184,144,128,0.6)" }} />
+            <span className="h-px w-5 block" style={{ background: "var(--accent-line)" }} />
             <span className="label-sm text-[#B89080]">Get in Touch</span>
           </div>
           <h1
@@ -37,7 +38,7 @@ export default function ContactPage() {
               fontSize: "clamp(3rem, 7vw, 6rem)",
               lineHeight: 1.0,
               letterSpacing: "-0.02em",
-              color: "#3D2E22",
+              color: "var(--color-espresso)",
             }}
           >
             Say
@@ -103,7 +104,7 @@ export default function ContactPage() {
                     color: "var(--color-taupe)",
                   }}
                 >
-                  @exhale.desert
+                  Visit EXHALE on Instagram
                 </a>
               </div>
 
@@ -118,7 +119,7 @@ export default function ContactPage() {
                     lineHeight: 1.7,
                   }}
                 >
-                  The Negev Desert, Israel
+                  Northern Israel
                 </p>
               </div>
             </div>

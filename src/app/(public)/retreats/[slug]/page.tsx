@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { formatDateRange, retreatNights, formatCurrency } from "@/lib/utils";
+import JsonLd from "@/components/JsonLd";
+import { retreatEventSchema } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -15,6 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${retreat.title} — ${retreat.startDate.getFullYear()}`,
     description: retreat.overview.substring(0, 160),
+    alternates: { canonical: `/retreats/${slug}` },
   };
 }
 
@@ -37,14 +40,30 @@ export default async function RetreatDetailPage({ params }: Props) {
     retreat.startDate <= new Date();
   const nights = retreatNights(retreat.startDate, retreat.endDate);
   const itinerary = (retreat.itinerary as ItineraryDay[] | null) ?? [];
+  const lowestPrice = retreat.packages.length
+    ? Math.min(...retreat.packages.map((p) => p.fullPrice))
+    : null;
 
   return (
     <>
+      <JsonLd
+        data={retreatEventSchema({
+          slug: retreat.slug,
+          title: retreat.title,
+          description: retreat.overview,
+          location: retreat.location,
+          startDate: retreat.startDate,
+          endDate: retreat.endDate,
+          status: isSoldOut ? "SOLD_OUT" : "PUBLISHED",
+          lowestPrice,
+        })}
+      />
+
       {/* Hero */}
       <section
         className="relative overflow-hidden grain-overlay"
         style={{
-          background: "linear-gradient(160deg, #E0D0BC 0%, #C8B094 50%, #B89878 100%)",
+          background: "var(--page-hero-bg)",
           paddingTop: "calc(var(--section) + 5rem)",
           paddingBottom: "var(--section)",
           minHeight: "70vh",
@@ -53,8 +72,8 @@ export default async function RetreatDetailPage({ params }: Props) {
         }}
       >
         <div className="absolute inset-0" aria-hidden>
-          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "50%", background: "linear-gradient(180deg, rgba(248,240,228,0.55) 0%, transparent 100%)" }} />
-          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "40%", background: "linear-gradient(180deg, transparent 0%, rgba(61,46,34,0.35) 100%)" }} />
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "50%", background: "var(--page-hero-wash)" }} />
+          <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "40%", background: "linear-gradient(180deg, transparent 0%, var(--overlay-dark) 100%)" }} />
         </div>
 
         <div
@@ -78,7 +97,7 @@ export default async function RetreatDetailPage({ params }: Props) {
               fontSize: "clamp(3rem, 7vw, 6rem)",
               lineHeight: 1.0,
               letterSpacing: "-0.02em",
-              color: "#3D2E22",
+              color: "var(--color-espresso)",
               marginBottom: "0.75rem",
             }}
           >
@@ -103,30 +122,22 @@ export default async function RetreatDetailPage({ params }: Props) {
           <div className="flex flex-wrap gap-x-8 gap-y-2">
             <div>
               <div className="label-sm text-[#9B8F84]">Dates</div>
-              <div style={{ fontFamily: "Jost, system-ui, sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "#3D2E22" }}>
+              <div style={{ fontFamily: "Jost, system-ui, sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "var(--color-espresso)" }}>
                 {formatDateRange(retreat.startDate, retreat.endDate)}
               </div>
             </div>
             <div>
               <div className="label-sm text-[#9B8F84]">Duration</div>
-              <div style={{ fontFamily: "Jost, system-ui, sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "#3D2E22" }}>
+              <div style={{ fontFamily: "Jost, system-ui, sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "var(--color-espresso)" }}>
                 {nights} nights
               </div>
             </div>
             <div>
               <div className="label-sm text-[#9B8F84]">Group</div>
-              <div style={{ fontFamily: "Jost, system-ui, sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "#3D2E22" }}>
+              <div style={{ fontFamily: "Jost, system-ui, sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "var(--color-espresso)" }}>
                 Up to {retreat.capacity} women
               </div>
             </div>
-            {!isSoldOut && retreat.spotsRemaining <= 6 && (
-              <div>
-                <div className="label-sm text-[#9B8F84]">Availability</div>
-                <div style={{ fontFamily: "Jost, system-ui, sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "var(--color-candle)" }}>
-                  {retreat.spotsRemaining} places remaining
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </section>
@@ -171,7 +182,7 @@ export default async function RetreatDetailPage({ params }: Props) {
                     <div
                       key={i}
                       className="grid grid-cols-12 py-8"
-                      style={{ borderTop: "1px solid rgba(184,144,128,0.18)" }}
+                      style={{ borderTop: "1px solid var(--border-warm)" }}
                     >
                       <div className="col-span-3">
                         <div className="label-sm text-[#C9BAA8]">Day {day.day}</div>
@@ -207,7 +218,7 @@ export default async function RetreatDetailPage({ params }: Props) {
                       </div>
                     </div>
                   ))}
-                  <div style={{ borderTop: "1px solid rgba(184,144,128,0.18)" }} />
+                  <div style={{ borderTop: "1px solid var(--border-warm)" }} />
                 </div>
               </div>
             )}
@@ -305,7 +316,7 @@ export default async function RetreatDetailPage({ params }: Props) {
                     <div
                       key={i}
                       className="py-7"
-                      style={{ borderTop: "1px solid rgba(184,144,128,0.18)" }}
+                      style={{ borderTop: "1px solid var(--border-warm)" }}
                     >
                       <h3
                         style={{
@@ -331,7 +342,7 @@ export default async function RetreatDetailPage({ params }: Props) {
                       </p>
                     </div>
                   ))}
-                  <div style={{ borderTop: "1px solid rgba(184,144,128,0.18)" }} />
+                  <div style={{ borderTop: "1px solid var(--border-warm)" }} />
                 </div>
               </div>
             )}
@@ -342,7 +353,8 @@ export default async function RetreatDetailPage({ params }: Props) {
             <div
               style={{
                 background: "var(--color-sand)",
-                border: "1px solid rgba(184,144,128,0.25)",
+                border: "1px solid var(--border-warm)",
+                boxShadow: "var(--shadow-soft)",
                 padding: "2rem",
               }}
             >
@@ -352,7 +364,7 @@ export default async function RetreatDetailPage({ params }: Props) {
                 {retreat.packages.map((pkg) => (
                   <div
                     key={pkg.id}
-                    style={{ borderBottom: "1px solid rgba(184,144,128,0.2)", paddingBottom: "1rem" }}
+                    style={{ borderBottom: "1px solid var(--border-warm)", paddingBottom: "1rem" }}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
@@ -396,13 +408,9 @@ export default async function RetreatDetailPage({ params }: Props) {
                         <div className="label-sm text-[#9B8F84] mt-0.5">
                           or {formatCurrency(pkg.depositAmount)} deposit
                         </div>
-                        {pkg.available === 0 ? (
+                        {pkg.available === 0 && (
                           <div className="label-sm mt-1" style={{ color: "var(--color-taupe-light)" }}>Sold out</div>
-                        ) : pkg.available <= 2 ? (
-                          <div className="label-sm mt-1" style={{ color: "var(--color-candle)" }}>
-                            {pkg.available} left
-                          </div>
-                        ) : null}
+                        )}
                       </div>
                     </div>
                   </div>
@@ -433,7 +441,7 @@ export default async function RetreatDetailPage({ params }: Props) {
                       letterSpacing: "0.18em",
                       textTransform: "uppercase",
                       background: "var(--color-espresso)",
-                      color: "#FAF7F2",
+                      color: "var(--color-warm-white)",
                     }}
                   >
                     Reserve My Place

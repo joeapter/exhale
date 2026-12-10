@@ -2,6 +2,7 @@ import { getAdminSession } from "@/lib/auth";
 import { redirect, notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import EditRetreatForm from "./EditRetreatForm";
+import ProfitabilityPanel from "@/components/admin/ProfitabilityPanel";
 
 export default async function EditRetreatPage({ params }: { params: Promise<{ id: string }> }) {
   const session = await getAdminSession();
@@ -34,6 +35,10 @@ export default async function EditRetreatPage({ params }: { params: Promise<{ id
         </p>
       </div>
       <EditRetreatForm retreat={JSON.parse(JSON.stringify(retreat))} />
+
+      <div style={{ marginTop: "4rem", paddingTop: "3rem", borderTop: "1px solid rgba(184,144,128,0.2)" }}>
+        <ProfitabilityPanel retreatId={retreat.id} />
+      </div>
     </div>
   );
 }

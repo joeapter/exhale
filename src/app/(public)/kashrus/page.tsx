@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/kashrus" },
   title: "Kashrus",
   description: "Kashrus certification information for EXHALE retreat — under the supervision of Rabbi Lewin's Mehadrin Hechsher.",
 };
@@ -66,7 +67,7 @@ export default function KashrusPage() {
       <section
         className="relative overflow-hidden"
         style={{
-          background: "linear-gradient(160deg, #EDE4D8 0%, #E0D0BC 60%, #D4C0A8 100%)",
+          background: "var(--page-hero-bg)",
           paddingTop: "calc(var(--section) + 4rem)",
           paddingBottom: "var(--section)",
         }}
@@ -79,7 +80,7 @@ export default function KashrusPage() {
               left: 0,
               right: 0,
               height: "50%",
-              background: "linear-gradient(180deg, rgba(250,245,238,0.5) 0%, transparent 100%)",
+              background: "var(--page-hero-wash)",
             }}
           />
         </div>
@@ -89,7 +90,7 @@ export default function KashrusPage() {
           style={{ paddingLeft: "var(--gutter)", paddingRight: "var(--gutter)" }}
         >
           <div className="flex items-center gap-3 mb-7">
-            <span className="h-px w-5 block" style={{ background: "rgba(184,144,128,0.6)" }} />
+            <span className="h-px w-5 block" style={{ background: "var(--accent-line)" }} />
             <span className="label-sm text-[#B89080]">Dietary Standards</span>
           </div>
           <h1
@@ -99,7 +100,7 @@ export default function KashrusPage() {
               fontSize: "clamp(3rem, 7vw, 6rem)",
               lineHeight: 1.0,
               letterSpacing: "-0.02em",
-              color: "#3D2E22",
+              color: "var(--color-espresso)",
             }}
           >
             Kashrus
@@ -199,7 +200,7 @@ export default function KashrusPage() {
             <span className="label-sm text-[#B89080]">Accepted Certifications</span>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-px" style={{ background: "rgba(184,144,128,0.15)" }}>
+          <div className="grid sm:grid-cols-2 gap-px" style={{ background: "var(--surface-accent)", boxShadow: "var(--shadow-soft)" }}>
             {certifications.map((cert) => (
               <div
                 key={cert.name}
@@ -212,9 +213,9 @@ export default function KashrusPage() {
                   style={{
                     width: 72,
                     height: 72,
-                    background: "rgba(255,255,255,0.7)",
+                    background: "var(--surface-card)",
                     borderRadius: "0.75rem",
-                    border: "1px solid rgba(184,144,128,0.2)",
+                    border: "1px solid var(--border-warm)",
                     padding: "0.5rem",
                   }}
                 >
@@ -294,7 +295,7 @@ export default function KashrusPage() {
 
             <div
               className="py-6"
-              style={{ borderTop: "1px solid rgba(184,144,128,0.2)", borderBottom: "1px solid rgba(184,144,128,0.2)" }}
+              style={{ borderTop: "1px solid var(--border-warm)", borderBottom: "1px solid var(--border-warm)" }}
             >
               <div className="flex flex-col gap-4">
                 <div className="flex items-baseline justify-between gap-4">

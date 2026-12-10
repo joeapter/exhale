@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
+import { getSiteUrl } from "@/lib/site-url";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Required for OG images, canonicals and any relative metadata URL to
+  // resolve absolutely. Without it Next throws on relative metadata fields.
+  //
+  // Deliberately NO `alternates.canonical` here: child routes inherit it,
+  // which would make every page declare itself a duplicate of the homepage.
+  // Each page sets its own.
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "EXHALE — Desert Escape for Women",
+    default: "EXHALE — Luxury Escapes for Women",
     template: "%s — EXHALE",
   },
   description:
-    "A women-only luxury desert retreat in Israel. Rest, nourishment, stillness, and beauty. An intentional escape from the noise of everyday life.",
+    "Women-only luxury escapes in Israel. Rest, nourishment, stillness and beauty — with kashrus, accommodation and every meal arranged.",
   keywords: [
     "women's retreat Israel",
-    "desert retreat",
-    "luxury glamping",
-    "women's wellness",
+    "women only retreat",
+    "kosher retreat Israel",
+    "luxury glamping Israel",
     "exhale retreat",
   ],
   openGraph: {
@@ -37,7 +46,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { loadStripe } from "@stripe/stripe-js";
 import {
   CheckoutElementsProvider,
@@ -40,32 +40,51 @@ function PaymentForm({
 }) {
   const checkoutState = useCheckoutElements();
   const [submitting, setSubmitting] = useState(false);
+  const [waitingLong, setWaitingLong] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const waitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function startWaitTimer() {
+    waitTimerRef.current = setTimeout(() => setWaitingLong(true), 18000);
+  }
+  function clearWaitTimer() {
+    if (waitTimerRef.current) clearTimeout(waitTimerRef.current);
+    setWaitingLong(false);
+  }
 
   async function pay(event: React.FormEvent) {
     event.preventDefault();
     if (checkoutState.type !== "success") return;
     setSubmitting(true);
     setError(null);
+    startWaitTimer();
 
-    const result = await checkoutState.checkout.confirm({
-      redirect: "if_required",
-      returnUrl: window.location.href,
-    });
-    if (result.type === "error") {
-      setError(result.error.message);
+    try {
+      const result = await checkoutState.checkout.confirm({
+        redirect: "if_required",
+      });
+      clearWaitTimer();
+
+      if (result.type === "error") {
+        setError(result.error.message);
+        setSubmitting(false);
+        return;
+      }
+
+      const response = await fetch(`/api/payments/${token}/sync`, { method: "POST" });
+      const data = await response.json();
+      if (response.ok && data.paid) {
+        onPaid();
+        return;
+      }
+      setError(data.error ?? "Payment is still processing. Please wait a moment and try again.");
       setSubmitting(false);
-      return;
+    } catch (err) {
+      clearWaitTimer();
+      const msg = err instanceof Error ? err.message : String(err);
+      setError(msg || "An unexpected error occurred. Please try again.");
+      setSubmitting(false);
     }
-
-    const response = await fetch(`/api/payments/${token}/sync`, { method: "POST" });
-    const data = await response.json();
-    if (response.ok && data.paid) {
-      onPaid();
-      return;
-    }
-    setError(data.error ?? "Payment is still processing. Please wait a moment and try again.");
-    setSubmitting(false);
   }
 
   if (checkoutState.type === "loading") {
@@ -89,9 +108,17 @@ function PaymentForm({
           ? "Processing..."
           : `Pay ${money(details.chargedAmount, details.chargedCurrency)}`}
       </button>
-      <p className="text-center text-xs text-[#9B8F84]">
-        Secure card processing by Stripe. EXHALE never stores your card details.
-      </p>
+      {submitting && waitingLong && (
+        <p className="text-center text-xs text-[#9B8F84]">
+          Your bank may be asking you to approve this payment — check your banking app or look
+          for a text message from your bank.
+        </p>
+      )}
+      {!submitting && (
+        <p className="text-center text-xs text-[#9B8F84]">
+          Secure card processing by Stripe. EXHALE never stores your card details.
+        </p>
+      )}
     </form>
   );
 }
@@ -111,7 +138,36 @@ export default function PaymentPageClient({
   const [details, setDetails] = useState<SessionDetails | null>(null);
   const [loadingCurrency, setLoadingCurrency] = useState<Currency | null>(null);
   const [paid, setPaid] = useState(false);
+  const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // After Stripe redirects back from 3DS authentication, auto-verify payment
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const redirectStatus = params.get("redirect_status");
+    const paymentIntent = params.get("payment_intent");
+    if (!paymentIntent) return;
+
+    if (redirectStatus === "succeeded") {
+      setSyncing(true);
+      fetch(`/api/payments/${token}/sync`, { method: "POST" })
+        .then((r) => r.json())
+        .then((data) => {
+          if (data.paid) {
+            setPaid(true);
+          } else {
+            setError("Payment is being processed. Contact EXHALE if this persists.");
+          }
+          setSyncing(false);
+        })
+        .catch(() => {
+          setError("Unable to verify payment. Contact EXHALE.");
+          setSyncing(false);
+        });
+    } else if (redirectStatus === "failed") {
+      setError("Payment was declined. Please try a different card.");
+    }
+  }, [token]);
 
   async function chooseCurrency(currency: Currency) {
     setLoadingCurrency(currency);
@@ -129,6 +185,14 @@ export default function PaymentPageClient({
     }
     setDetails(data);
     setLoadingCurrency(null);
+  }
+
+  if (syncing) {
+    return (
+      <div className="py-10 text-center">
+        <p className="text-sm text-[#9B8F84]">Verifying payment...</p>
+      </div>
+    );
   }
 
   if (paid) {

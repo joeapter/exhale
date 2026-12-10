@@ -15,7 +15,7 @@ export default async function HomeRetreatCTA() {
     <section
       className="relative overflow-hidden grain-overlay"
       style={{
-        background: "var(--color-espresso)",
+        background: "var(--upcoming-bg)",
         paddingTop: "var(--section)",
         paddingBottom: "var(--section)",
       }}
@@ -24,7 +24,7 @@ export default async function HomeRetreatCTA() {
         className="absolute inset-0 pointer-events-none"
         aria-hidden
         style={{
-          background: "radial-gradient(ellipse 80% 60% at 50% 80%, rgba(212,149,106,0.1) 0%, transparent 70%)",
+          background: "radial-gradient(ellipse 72% 70% at 72% 35%, var(--upcoming-glow) 0%, transparent 72%)",
         }}
       />
 
@@ -34,8 +34,8 @@ export default async function HomeRetreatCTA() {
       >
         <div className="max-w-lg">
           <div className="flex items-center gap-3 mb-9">
-            <span className="h-px w-5 block" style={{ background: "rgba(184,144,128,0.5)" }} />
-            <span className="label-sm" style={{ color: "rgba(184,144,128,0.9)" }}>
+            <span className="h-px w-5 block" style={{ background: "var(--upcoming-accent)", opacity: 0.55 }} />
+            <span className="label-sm" style={{ color: "var(--upcoming-accent)" }}>
               Upcoming
             </span>
           </div>
@@ -46,7 +46,7 @@ export default async function HomeRetreatCTA() {
               fontWeight: 300,
               fontSize: "clamp(2.25rem, 5vw, 4rem)",
               lineHeight: 1.05,
-              color: "#FAF7F2",
+              color: "var(--upcoming-text)",
               letterSpacing: "-0.01em",
               marginBottom: "1.25rem",
             }}
@@ -63,7 +63,7 @@ export default async function HomeRetreatCTA() {
               fontFamily: "Jost, system-ui, sans-serif",
               fontWeight: 300,
               fontSize: "0.9375rem",
-              color: "rgba(228,216,201,0.65)",
+              color: "var(--upcoming-text-muted)",
               lineHeight: 1.8,
               marginBottom: "0.5rem",
             }}
@@ -78,7 +78,7 @@ export default async function HomeRetreatCTA() {
               fontFamily: "Jost, system-ui, sans-serif",
               fontWeight: 300,
               fontSize: "0.9375rem",
-              color: "rgba(228,216,201,0.65)",
+              color: "var(--upcoming-text-muted)",
               lineHeight: 1.8,
               marginBottom: "3rem",
             }}
@@ -95,8 +95,8 @@ export default async function HomeRetreatCTA() {
                 fontSize: "0.75rem",
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
-                color: "#FAF7F2",
-                borderBottom: "1px solid rgba(250,247,242,0.35)",
+                color: "var(--upcoming-text)",
+                borderBottom: "1px solid color-mix(in srgb, var(--upcoming-accent) 55%, transparent)",
                 paddingBottom: "3px",
                 transition: "border-color 0.3s ease",
               }}
@@ -109,7 +109,8 @@ export default async function HomeRetreatCTA() {
                 fontFamily: "Jost, system-ui, sans-serif",
                 fontWeight: 300,
                 fontSize: "0.8125rem",
-                color: "rgba(184,144,128,0.65)",
+                color: "var(--upcoming-accent)",
+                opacity: 0.9,
                 letterSpacing: "0.05em",
               }}
             >

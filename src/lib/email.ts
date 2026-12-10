@@ -97,7 +97,7 @@ export async function sendRegistrationConfirmation(data: {
   await transporter.sendMail({
     from: FROM,
     to: data.email,
-    subject: `Your place is reserved — EXHALE Desert Escape`,
+    subject: `Your place is reserved — EXHALE`,
     html: `
       <div style="font-family: Georgia, serif; max-width: 560px; margin: 0 auto; color: #3D2E22;">
         <p style="font-size: 1.5rem; font-weight: 300; margin-bottom: 1.5rem;">
@@ -118,12 +118,12 @@ export async function sendRegistrationConfirmation(data: {
           If you have any questions in the meantime, reply to this email or reach us at booking@exhale.co.il.
         </p>
         <p style="line-height: 1.8; color: #7A6A5A; font-style: italic;">
-          We can't wait to welcome you to the desert.
+          We can't wait to welcome you to the forest.
         </p>
         <p style="line-height: 1.8;">— The EXHALE Team</p>
         <hr style="border: none; border-top: 1px solid #E4D8C9; margin: 2rem 0;">
         <p style="font-size: 0.75rem; color: #9B8F84;">
-          EXHALE Desert Escape · exhale.co.il · booking@exhale.co.il
+          EXHALE · exhale.co.il · booking@exhale.co.il
         </p>
       </div>
     `,

@@ -8,6 +8,7 @@ import MarkPaidFullButton from "@/components/admin/MarkPaidFullButton";
 import MarkStaffButton from "@/components/admin/MarkStaffButton";
 import DeleteRegistrationButton from "@/components/admin/DeleteRegistrationButton";
 import CollectBalancePanel from "@/components/admin/CollectBalancePanel";
+import CollectDepositPanel from "@/components/admin/CollectDepositPanel";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -247,9 +248,23 @@ export default async function RegistrationDetailPage({ params }: Props) {
         </section>
       </div>
 
+      {/* Collect deposit — shown for unpaid deposit reservations */}
+      {!registration.isStaff &&
+        registration.paymentType === "DEPOSIT" &&
+        registration.status === "PENDING" &&
+        registration.amountPaid < (registration.package?.depositAmount ?? registration.amountDue) && (
+          <CollectDepositPanel
+            registrationId={registration.id}
+            depositAmount={registration.package?.depositAmount ?? registration.amountDue}
+            holdExpired={registration.inventoryStatus === "RELEASED"}
+          />
+        )}
+
+      {/* Collect balance — shown once deposit is paid and balance remains */}
       {!registration.isStaff &&
         registration.status !== "CANCELED" &&
-        registration.status !== "REFUNDED" && (
+        registration.status !== "REFUNDED" &&
+        registration.amountPaid >= (registration.package?.depositAmount ?? 0) && (
           <section
             className="mt-5 p-5"
             style={{ background: "#FAF7F2", border: "1px solid rgba(228,216,201,0.8)" }}

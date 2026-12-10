@@ -5,7 +5,7 @@ import RegistrationForm from "@/components/forms/RegistrationForm";
 
 export const metadata: Metadata = {
   title: "Reserve a Place",
-  description: "Reserve your place at an EXHALE desert retreat.",
+  description: "Reserve your place at an EXHALE escape for women.",
 };
 
 type Props = {

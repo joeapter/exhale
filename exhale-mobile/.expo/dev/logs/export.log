@@ -1,0 +1,8 @@
+{"_e":"root:init","_t":1781616116750,"format":"v0-jsonl","version":"56.1.16"}
+{"_e":"env:mode","_t":1781616116857,"nodeEnv":"production","babelEnv":"production","mode":"production"}
+{"_e":"env:load","_t":1781616116859,"mode":"production","files":["../../../.env.local"],"env":{"EXPO_PUBLIC_API_URL":"http://localhost:3000"}}
+{"_e":"devserver:start","_t":1781616116878,"mode":"production","web":true,"baseUrl":"","asyncRoutes":false,"routerRoot":"../../../app","serverComponents":false,"serverActions":false,"serverRendering":false,"apiRoutes":false,"exporting":true}
+{"_e":"metro:config","_t":1781616117156,"serverRoot":"../../..","projectRoot":"../../..","exporting":true,"flags":{"autolinkingModuleResolution":false,"serverActions":false,"serverComponents":false,"reactCompiler":false,"optimizeGraph":false,"treeshaking":false,"logbox":false}}
+{"_e":"metro:instantiate","_t":1781616117263,"atlas":false,"workers":7,"host":null,"port":null}
+{"_e":"metro:bundling:started","_t":1781616117537,"id":"1","platform":"ios","environment":null,"entry":"index.ts"}
+{"_e":"metro:bundling:done","_t":1781616123596,"id":"1","total":1109,"ms":6058.573917}

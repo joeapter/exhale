@@ -17,6 +17,7 @@ export default async function AdminRegistrationsPage() {
       retreat: {
         select: {
           title: true,
+          status: true,
           startDate: true,
           endDate: true,
           location: true,
@@ -44,33 +45,69 @@ export default async function AdminRegistrationsPage() {
     },
   });
 
-  const total = registrations.length;
-  const reserved = registrations.filter((r) => r.status === "CONFIRMED").length;
-  const pending = registrations.filter((r) => r.status === "PENDING").length;
-  const staff = registrations.filter((r) => r.isStaff).length;
-
-  // Per-retreat financial totals — exclude staff and canceled/refunded
-  const retreatFinancials = new Map<
+  const now = new Date();
+  const activeRetreatStatuses = new Set(["PUBLISHED", "SOLD_OUT"]);
+  const retreatSummariesById = new Map<
     string,
-    { title: string; totalPaid: number; totalDue: number }
+    {
+      id: string;
+      title: string;
+      status: string;
+      startDate: Date;
+      endDate: Date;
+      isActive: boolean;
+      total: number;
+      reserved: number;
+      pending: number;
+      staff: number;
+      totalPaid: number;
+      totalDue: number;
+    }
   >();
+
   for (const r of registrations) {
-    if (r.isStaff) continue;
-    if (r.status === "CANCELED" || r.status === "REFUNDED") continue;
-    const existing = retreatFinancials.get(r.retreatId) ?? {
+    const existing = retreatSummariesById.get(r.retreatId) ?? {
+      id: r.retreatId,
       title: r.retreat.title,
+      status: r.retreat.status,
+      startDate: r.retreat.startDate,
+      endDate: r.retreat.endDate,
+      isActive:
+        activeRetreatStatuses.has(r.retreat.status) &&
+        r.retreat.endDate >= now,
+      total: 0,
+      reserved: 0,
+      pending: 0,
+      staff: 0,
       totalPaid: 0,
       totalDue: 0,
     };
-    existing.totalPaid += r.amountPaid;
-    existing.totalDue += r.amountDue;
-    retreatFinancials.set(r.retreatId, existing);
+    existing.total += 1;
+    if (r.status === "CONFIRMED") existing.reserved += 1;
+    if (r.status === "PENDING") existing.pending += 1;
+    if (r.isStaff) existing.staff += 1;
+
+    if (!r.isStaff && r.status !== "CANCELED" && r.status !== "REFUNDED") {
+      existing.totalPaid += r.amountPaid;
+      existing.totalDue += r.amountDue;
+    }
+
+    retreatSummariesById.set(r.retreatId, existing);
   }
+
+  const retreatSummaries = Array.from(retreatSummariesById.values()).sort((a, b) => {
+    if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
+    if (a.isActive && b.isActive) {
+      return a.startDate.getTime() - b.startDate.getTime();
+    }
+    return b.startDate.getTime() - a.startDate.getTime();
+  });
 
   const printableRegistrations: PrintableRegistration[] = registrations.map(
     (registration) => ({
       id: registration.id,
       status: registration.status,
+      inventoryStatus: registration.inventoryStatus,
       isStaff: registration.isStaff,
       firstName: registration.firstName,
       lastName: registration.lastName,
@@ -145,68 +182,84 @@ export default async function AdminRegistrationsPage() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-          {[
-            { label: "Total", value: total },
-            { label: "Reserved", value: reserved },
-            { label: "Pending", value: pending },
-            { label: "Staff", value: staff },
-          ].map((stat) => (
-            <div
-              key={stat.label}
-              className="p-4"
-              style={{
-                background: "#FAF7F2",
-                border: "1px solid rgba(228,216,201,0.8)",
-              }}
-            >
-              <div className="label-sm text-[#9B8F84] mb-1">{stat.label}</div>
-              <div
-                style={{
-                  fontFamily: "Cormorant Garamond, Georgia, serif",
-                  fontWeight: 300,
-                  fontSize: "1.75rem",
-                  color: "var(--color-espresso)",
-                  lineHeight: 1,
-                }}
-              >
-                {stat.value}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {retreatFinancials.size > 0 && (
+        {retreatSummaries.length > 0 && (
           <div className="mb-6">
             <div className="label-sm text-[#9B8F84] mb-2">
-              Retreat Financials (excluding staff &amp; canceled)
+              Retreat Stats &amp; Financials
             </div>
-            <div className="space-y-2">
-              {Array.from(retreatFinancials.values()).map((f) => {
-                const balance = Math.max(f.totalDue - f.totalPaid, 0);
+            <div className="space-y-3">
+              {retreatSummaries.map((summary) => {
+                const balance = Math.max(summary.totalDue - summary.totalPaid, 0);
+                const statusLabel = summary.isActive
+                  ? "Active"
+                  : summary.status.replace(/_/g, " ");
                 return (
                   <div
-                    key={f.title}
-                    className="flex flex-wrap items-center gap-4 p-4"
+                    key={summary.id}
+                    className="p-4 sm:p-5"
                     style={{
                       background: "#FAF7F2",
                       border: "1px solid rgba(228,216,201,0.8)",
                     }}
                   >
-                    <div
-                      className="flex-1 min-w-0"
-                      style={{
-                        fontFamily: "Jost",
-                        fontWeight: 400,
-                        fontSize: "0.875rem",
-                        color: "var(--color-espresso)",
-                      }}
-                    >
-                      {f.title}
+                    <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                      <div className="min-w-0">
+                        <div
+                          style={{
+                            fontFamily: "Jost",
+                            fontWeight: 400,
+                            fontSize: "0.95rem",
+                            color: "var(--color-espresso)",
+                          }}
+                        >
+                          {summary.title}
+                        </div>
+                        <div className="label-sm text-[#9B8F84] mt-1">
+                          {formatDate(summary.startDate)} - {formatDate(summary.endDate)}
+                        </div>
+                      </div>
+                      <div
+                        className="label-sm px-3 py-1"
+                        style={{
+                          border: "1px solid rgba(184,144,128,0.35)",
+                          color: summary.isActive
+                            ? "rgba(90,122,90,1)"
+                            : "var(--color-taupe)",
+                        }}
+                      >
+                        {statusLabel}
+                      </div>
                     </div>
-                    <div className="flex items-center gap-6">
-                      <div>
-                        <div className="label-sm text-[#9B8F84] mb-0.5">Collected</div>
+
+                    <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-4">
+                      {[
+                        { label: "Total Registrations", value: summary.total },
+                        { label: "Reserved", value: summary.reserved },
+                        { label: "Pending", value: summary.pending },
+                        { label: "Staff", value: summary.staff },
+                      ].map((stat) => (
+                        <div key={stat.label} className="min-w-0">
+                          <div className="label-sm text-[#9B8F84] mb-0.5">
+                            {stat.label}
+                          </div>
+                          <div
+                            style={{
+                              fontFamily: "Cormorant Garamond, Georgia, serif",
+                              fontWeight: 300,
+                              fontSize: "1.375rem",
+                              color: "var(--color-espresso)",
+                              lineHeight: 1,
+                            }}
+                          >
+                            {stat.value}
+                          </div>
+                        </div>
+                      ))}
+
+                      <div className="min-w-0">
+                        <div className="label-sm text-[#9B8F84] mb-0.5">
+                          Collected
+                        </div>
                         <div
                           style={{
                             fontFamily: "Cormorant Garamond, Georgia, serif",
@@ -216,11 +269,13 @@ export default async function AdminRegistrationsPage() {
                             lineHeight: 1,
                           }}
                         >
-                          {formatCurrency(f.totalPaid)}
+                          {formatCurrency(summary.totalPaid)}
                         </div>
                       </div>
-                      <div>
-                        <div className="label-sm text-[#9B8F84] mb-0.5">Balance Due</div>
+                      <div className="min-w-0">
+                        <div className="label-sm text-[#9B8F84] mb-0.5">
+                          Balance Due
+                        </div>
                         <div
                           style={{
                             fontFamily: "Cormorant Garamond, Georgia, serif",
@@ -236,8 +291,10 @@ export default async function AdminRegistrationsPage() {
                           {formatCurrency(balance)}
                         </div>
                       </div>
-                      <div>
-                        <div className="label-sm text-[#9B8F84] mb-0.5">Total Expected</div>
+                      <div className="min-w-0">
+                        <div className="label-sm text-[#9B8F84] mb-0.5">
+                          Total Expected
+                        </div>
                         <div
                           style={{
                             fontFamily: "Cormorant Garamond, Georgia, serif",
@@ -247,7 +304,7 @@ export default async function AdminRegistrationsPage() {
                             lineHeight: 1,
                           }}
                         >
-                          {formatCurrency(f.totalDue)}
+                          {formatCurrency(summary.totalDue)}
                         </div>
                       </div>
                     </div>

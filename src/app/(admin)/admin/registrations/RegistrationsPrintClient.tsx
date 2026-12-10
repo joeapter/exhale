@@ -23,6 +23,7 @@ type RegistrationPayment = {
 export type PrintableRegistration = {
   id: string;
   status: string;
+  inventoryStatus: string;
   isStaff: boolean;
   firstName: string;
   lastName: string;
@@ -100,8 +101,18 @@ function fullName(registration: PrintableRegistration) {
   return `${registration.firstName} ${registration.lastName}`;
 }
 
-function statusText(status: string) {
-  return statusLabel[status] ?? status;
+function statusText(registration: PrintableRegistration) {
+  if (registration.status === "PENDING" && registration.inventoryStatus === "RELEASED") {
+    return "Unpaid deposit";
+  }
+  return statusLabel[registration.status] ?? registration.status;
+}
+
+function statusColors(registration: PrintableRegistration): { color: string; bg: string } {
+  if (registration.status === "PENDING" && registration.inventoryStatus === "RELEASED") {
+    return { color: "rgba(180,100,100,1)", bg: "rgba(180,100,100,0.08)" };
+  }
+  return statusColor[registration.status] ?? { color: "rgba(155,143,132,1)", bg: "transparent" };
 }
 
 function paymentTypeText(type: string) {
@@ -352,7 +363,7 @@ export default function RegistrationsPrintClient({
                 <tbody>
                   {registrations.map((registration, index) => {
                     const selected = selectedIds.has(registration.id);
-                    const colors = statusColor[registration.status];
+                    const colors = statusColors(registration);
 
                     return (
                       <tr
@@ -473,7 +484,7 @@ export default function RegistrationsPrintClient({
                                 background: colors?.bg ?? "transparent",
                               }}
                             >
-                              {statusText(registration.status)}
+                              {statusText(registration)}
                             </span>
                             {registration.isStaff && (
                               <span
@@ -552,7 +563,7 @@ export default function RegistrationsPrintClient({
             registration.amountDue - registration.amountPaid,
             0
           );
-          const colors = statusColor[registration.status];
+          const colors = statusColors(registration);
 
           return (
             <article className="registration-pdf-sheet" key={registration.id}>
@@ -579,7 +590,7 @@ export default function RegistrationsPrintClient({
                       background: colors?.bg ?? "transparent",
                     }}
                   >
-                    {statusText(registration.status)}
+                    {statusText(registration)}
                   </span>
                   <span>Record {index + 1} of {selectedCount}</span>
                   <span>Generated {generatedOn}</span>

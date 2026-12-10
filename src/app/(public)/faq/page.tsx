@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import JsonLd from "@/components/JsonLd";
+import { faqPageSchema } from "@/lib/seo";
+import { getSiteUrl } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "FAQ",
   description: "Answers to common questions about EXHALE retreats.",
+  alternates: { canonical: "/faq" },
 };
 
 export default async function FaqPage() {
@@ -23,19 +27,27 @@ export default async function FaqPage() {
 
   const sections = Object.entries(grouped);
 
+  // Flat list drives the FAQPage schema, so each answer can be quoted directly.
+  const faqSchema = faqPageSchema(
+    rawFaqs.map((f) => ({ q: f.question, a: f.answer })),
+    { url: `${getSiteUrl()}/faq`, name: "EXHALE — Questions & Answers" }
+  );
+
   return (
     <>
+      {rawFaqs.length > 0 && <JsonLd data={faqSchema} />}
+
       {/* Header */}
       <section
         className="relative overflow-hidden"
         style={{
-          background: "linear-gradient(160deg, #EDE4D8 0%, #E0D0BC 60%, #D4C0A8 100%)",
+          background: "var(--page-hero-bg)",
           paddingTop: "calc(var(--section) + 4rem)",
           paddingBottom: "var(--section)",
         }}
       >
         <div className="absolute inset-0 grain-overlay" aria-hidden>
-          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "50%", background: "linear-gradient(180deg, rgba(250,245,238,0.5) 0%, transparent 100%)" }} />
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "50%", background: "var(--page-hero-wash)" }} />
         </div>
 
         <div
@@ -43,7 +55,7 @@ export default async function FaqPage() {
           style={{ paddingLeft: "var(--gutter)", paddingRight: "var(--gutter)" }}
         >
           <div className="flex items-center gap-3 mb-7">
-            <span className="h-px w-5 block" style={{ background: "rgba(184,144,128,0.6)" }} />
+            <span className="h-px w-5 block" style={{ background: "var(--accent-line)" }} />
             <span className="label-sm text-[#B89080]">Common Questions</span>
           </div>
           <h1
@@ -53,7 +65,7 @@ export default async function FaqPage() {
               fontSize: "clamp(3rem, 7vw, 6rem)",
               lineHeight: 1.0,
               letterSpacing: "-0.02em",
-              color: "#3D2E22",
+              color: "var(--color-espresso)",
             }}
           >
             Questions &amp;
@@ -92,7 +104,7 @@ export default async function FaqPage() {
                     <div
                       key={qi}
                       className="py-7"
-                      style={{ borderTop: "1px solid rgba(184,144,128,0.2)" }}
+                      style={{ borderTop: "1px solid var(--border-warm)" }}
                     >
                       <h3
                         style={{
@@ -119,7 +131,7 @@ export default async function FaqPage() {
                       </p>
                     </div>
                   ))}
-                  <div style={{ borderTop: "1px solid rgba(184,144,128,0.2)" }} />
+                  <div style={{ borderTop: "1px solid var(--border-warm)" }} />
                 </div>
               </div>
             ))}

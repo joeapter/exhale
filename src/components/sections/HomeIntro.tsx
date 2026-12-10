@@ -1,6 +1,22 @@
 import Image from "next/image";
 
-export default function HomeIntro() {
+export default function HomeIntro({
+  eyebrow,
+  titleLine1,
+  titleLine2,
+  body1,
+  body2,
+  linkLabel,
+  imageSrc,
+}: {
+  eyebrow: string;
+  titleLine1: string;
+  titleLine2: string;
+  body1: string;
+  body2: string;
+  linkLabel: string;
+  imageSrc?: string;
+}) {
   return (
     <section
       style={{
@@ -23,8 +39,8 @@ export default function HomeIntro() {
             }}
           >
             <Image
-              src="/assets/7.webp"
-              alt="Desert retreat view at Noor Glamping"
+              src={imageSrc ?? "/assets/7.webp"}
+              alt="Forest retreat view"
               fill
               className="object-cover object-left"
               style={{ objectPosition: "left center" }}
@@ -37,7 +53,7 @@ export default function HomeIntro() {
         <div className="md:col-span-6 md:col-start-7">
           <div className="flex items-center gap-3 mb-8">
             <span className="h-px w-5 block" style={{ background: "var(--color-clay)", opacity: 0.5 }} />
-            <span className="label-sm text-[#B89080]">What is EXHALE</span>
+            <span className="label-sm theme-text-clay">{eyebrow}</span>
           </div>
 
           <h2
@@ -50,27 +66,25 @@ export default function HomeIntro() {
               marginBottom: "1.5rem",
             }}
           >
-            Not a program.
+            {titleLine1}
             <br />
-            <em style={{ fontStyle: "italic" }}>A few days to breathe.</em>
+            <em style={{ fontStyle: "italic" }}>{titleLine2}</em>
           </h2>
 
           <p className="prose-exhale" style={{ maxWidth: "44ch", marginBottom: "1.4em" }}>
-            EXHALE is a women-only retreat at Noor Glamping in the Israeli desert.
-            A total nervous system reset. Two nights of genuine rest —
-            beautiful food, open sky, and the company of women who understand.
+            {body1}
           </p>
 
           <p className="prose-exhale" style={{ maxWidth: "44ch", marginBottom: "2rem" }}>
-            We&apos;ve curated an amazing, inspirational program that will revive your body and soul.
+            {body2}
           </p>
 
           <a
             href="/about"
-            className="label-md text-[#7A6A5A] hover:text-[#3D2E22] transition-colors duration-300"
-            style={{ borderBottom: "1px solid rgba(122,106,90,0.35)", paddingBottom: "2px" }}
+            className="label-md theme-text-taupe theme-hover-espresso transition-colors duration-300"
+            style={{ borderBottom: "1px solid var(--link-border)", paddingBottom: "2px" }}
           >
-            Our story
+            {linkLabel}
           </a>
         </div>
       </div>
