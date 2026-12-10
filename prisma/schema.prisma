@@ -57,6 +57,8 @@ model Retreat {
   // Dates & Capacity
   startDate      DateTime
   endDate        DateTime
+  // Shown instead of the exact dates while they're not final, e.g. "May 2027"
+  dateLabel      String?
   capacity       Int
   spotsRemaining Int
 
@@ -76,6 +78,14 @@ model Retreat {
   // Packages
   packages       RetreatPackage[]
 
+  // Headline price (minor units, e.g. cents) for trips without packages yet,
+  // such as interest-only trips. Packages' lowest price wins when present.
+  priceFrom      Int?
+  currency       String         @default("ILS")
+
+  // Which public page design renders this trip: "standard" or "morocco"
+  pageDesign     String         @default("standard")
+
   // Relations
   faqs           RetreatFaq[]
   registrations  Registration[]
@@ -94,6 +104,7 @@ model Retreat {
 
 enum RetreatStatus {
   DRAFT
+  INTEREST // Coming soon: public, collects expressions of interest, no bookings or payments
   PUBLISHED
   SOLD_OUT
   COMPLETED

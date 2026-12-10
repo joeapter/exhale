@@ -204,3 +204,54 @@ export async function sendContactNotification(data: {
     `,
   });
 }
+
+// ── Morocco 2027: priority interest → admin ──────────────────────────────────
+function esc(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export async function sendRetreatInterestNotification(tripName: string, data: {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  location?: string;
+  travellers: number;
+  room: string;
+  message?: string;
+}) {
+  const name = `${data.firstName} ${data.lastName}`;
+  const rows: [string, string][] = [
+    ["Name", name],
+    ["Email", data.email],
+    ["Phone", data.phone],
+    ["Location", data.location || "—"],
+    ["Travellers", String(data.travellers)],
+    ["Room", data.room],
+  ];
+
+  await transporter.sendMail({
+    from: FROM,
+    to: ADMIN,
+    replyTo: data.email,
+    subject: `${tripName} interest — ${name} (${data.travellers})`,
+    html: `
+      <div style="font-family: monospace; max-width: 560px; margin: 0 auto; color: #3D2E22;">
+        <h2 style="font-family: Georgia, serif; font-weight: 300;">${esc(tripName)} — priority interest</h2>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem;">
+          ${rows
+            .map(
+              ([k, v]) =>
+                `<tr><td style="padding: 4px 8px; color: #7A6A5A;">${k}</td><td style="padding: 4px 8px;">${esc(v)}</td></tr>`
+            )
+            .join("")}
+        </table>
+        ${data.message ? `<p style="white-space: pre-wrap; line-height: 1.8;">${esc(data.message)}</p>` : ""}
+      </div>
+    `,
+  });
+}

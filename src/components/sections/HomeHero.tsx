@@ -7,6 +7,7 @@ import Image from "next/image";
 export default function HomeHero({
   retreatEyebrow,
   hasUpcomingRetreat,
+  ctaLabel,
   heroImage,
   titleLine1,
   titleLine2,
@@ -14,6 +15,7 @@ export default function HomeHero({
 }: {
   retreatEyebrow: string;
   hasUpcomingRetreat: boolean;
+  ctaLabel: string;
   heroImage: string;
   titleLine1: string;
   titleLine2: string;
@@ -127,7 +129,7 @@ export default function HomeHero({
           {/* CTA pair */}
           <div className="flex flex-wrap items-baseline gap-x-8 gap-y-4">
             <Link
-              href="/retreat"
+              href={hasUpcomingRetreat ? "/retreat" : "/retreats"}
               style={{
                 fontFamily: "Jost, system-ui, sans-serif",
                 fontWeight: 400,
@@ -140,7 +142,7 @@ export default function HomeHero({
                 transition: "border-color 0.3s ease",
               }}
             >
-              {hasUpcomingRetreat ? "Reserve a place" : "Explore retreats"}
+              {ctaLabel}
             </Link>
             <Link
               href="/about"

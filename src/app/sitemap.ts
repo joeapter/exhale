@@ -44,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // A database hiccup must never fail the build — degrade to the static map.
   try {
     const retreats = await prisma.retreat.findMany({
-      where: { status: { in: ["PUBLISHED", "SOLD_OUT"] } },
+      where: { status: { in: ["INTEREST", "PUBLISHED", "SOLD_OUT"] } },
       select: { slug: true, updatedAt: true, startDate: true },
       orderBy: { startDate: "asc" },
     });

@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { formatDateRange, retreatNights, formatCurrency } from "@/lib/utils";
 import JsonLd from "@/components/JsonLd";
 import { retreatEventSchema } from "@/lib/seo";
+import { toMoroccoTrip } from "@/lib/trip-page";
+import MoroccoTripPage from "@/components/morocco/MoroccoTripPage";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -12,8 +14,18 @@ type ItineraryDay = { day: number; title: string; activities: string[] };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const retreat = await prisma.retreat.findUnique({ where: { slug }, select: { title: true, overview: true, startDate: true } });
+  const retreat = await prisma.retreat.findUnique({
+    where: { slug },
+    select: { title: true, overview: true, startDate: true, seoTitle: true, seoDescription: true },
+  });
   if (!retreat) return { title: "Retreat Not Found" };
+  if (retreat.seoTitle) {
+    return {
+      title: retreat.seoTitle,
+      description: retreat.seoDescription ?? undefined,
+      alternates: { canonical: `/retreats/${slug}` },
+    };
+  }
   return {
     title: `${retreat.title} — ${retreat.startDate.getFullYear()}`,
     description: retreat.overview.substring(0, 160),
@@ -33,6 +45,10 @@ export default async function RetreatDetailPage({ params }: Props) {
   });
 
   if (!retreat || retreat.status === "DRAFT") notFound();
+  if (retreat.pageDesign === "morocco") {
+    if (!["INTEREST", "PUBLISHED", "SOLD_OUT"].includes(retreat.status)) notFound();
+    return <MoroccoTripPage trip={toMoroccoTrip(retreat)} />;
+  }
 
   const isSoldOut =
     retreat.status !== "PUBLISHED" ||
@@ -123,7 +139,7 @@ export default async function RetreatDetailPage({ params }: Props) {
             <div>
               <div className="label-sm text-[#9B8F84]">Dates</div>
               <div style={{ fontFamily: "Jost, system-ui, sans-serif", fontWeight: 300, fontSize: "0.9375rem", color: "var(--color-espresso)" }}>
-                {formatDateRange(retreat.startDate, retreat.endDate)}
+                {retreat.dateLabel?.trim() || formatDateRange(retreat.startDate, retreat.endDate)}
               </div>
             </div>
             <div>
@@ -420,13 +436,13 @@ export default async function RetreatDetailPage({ params }: Props) {
               {isSoldOut ? (
                 <div className="text-center py-4">
                   <p className="label-sm text-[#9B8F84] mb-4" style={{ letterSpacing: "0.12em" }}>
-                    This retreat is fully booked
+                    {retreat.status === "INTEREST" ? "Bookings open soon" : "This retreat is fully booked"}
                   </p>
                   <Link
                     href="/contact"
                     className="label-md text-[#7A6A5A] border-b border-current pb-px hover:text-[#3D2E22] transition-colors"
                   >
-                    Join the waitlist
+                    {retreat.status === "INTEREST" ? "Register interest" : "Join the waitlist"}
                   </Link>
                 </div>
               ) : (

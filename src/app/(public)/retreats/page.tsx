@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { retreatNights, formatCurrency } from "@/lib/utils";
+import { retreatNights } from "@/lib/utils";
+import { PUBLIC_RETREAT_STATUSES, formatRetreatPrice, retreatCta, retreatPriceFrom } from "@/lib/featured-retreat";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/retreats" },
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default async function RetreatsPage() {
   const retreats = await prisma.retreat.findMany({
     where: {
-      status: { in: ["PUBLISHED", "SOLD_OUT"] },
+      status: { in: PUBLIC_RETREAT_STATUSES },
       startDate: { gt: new Date() },
     },
     include: { packages: { where: { isActive: true }, orderBy: { sortOrder: "asc" } } },
@@ -110,9 +111,9 @@ export default async function RetreatsPage() {
               {retreats.map((retreat) => {
                 const isSoldOut = retreat.status === "SOLD_OUT" || retreat.spotsRemaining === 0;
                 const nights = retreatNights(retreat.startDate, retreat.endDate);
-                const lowestPrice = retreat.packages.length > 0
-                  ? Math.min(...retreat.packages.map((p) => p.fullPrice))
-                  : 0;
+                const lowestPrice = retreatPriceFrom(retreat) ?? 0;
+                const interestOnly = retreat.status === "INTEREST";
+                const dateLabel = retreat.dateLabel?.trim();
 
                 return (
                   <div
@@ -135,12 +136,18 @@ export default async function RetreatsPage() {
                           color: "var(--color-clay)",
                         }}
                       >
-                        {retreat.startDate.toLocaleDateString("en-IL", { day: "numeric" })}
-                        <span style={{ opacity: 0.6 }}>–</span>
-                        {retreat.endDate.toLocaleDateString("en-IL", { day: "numeric" })}
+                        {dateLabel ? (
+                          dateLabel
+                        ) : (
+                          <>
+                            {retreat.startDate.toLocaleDateString("en-IL", { day: "numeric" })}
+                            <span style={{ opacity: 0.6 }}>–</span>
+                            {retreat.endDate.toLocaleDateString("en-IL", { day: "numeric" })}
+                          </>
+                        )}
                       </div>
                       <div className="label-sm text-[#9B8F84] mt-1">
-                        {retreat.startDate.toLocaleDateString("en-IL", { month: "long", year: "numeric" })}
+                        {dateLabel ? "Dates to be confirmed" : retreat.startDate.toLocaleDateString("en-IL", { month: "long", year: "numeric" })}
                       </div>
                     </div>
 
@@ -175,7 +182,12 @@ export default async function RetreatsPage() {
 
                       <div className="flex flex-wrap gap-x-5 gap-y-1.5 mt-4">
                         <span className="label-sm text-[#9B8F84]">{nights} nights</span>
-                        <span className="label-sm text-[#9B8F84]">Up to {retreat.capacity} women</span>
+                        {!interestOnly && (
+                          <span className="label-sm text-[#9B8F84]">Up to {retreat.capacity} women</span>
+                        )}
+                        {interestOnly && (
+                          <span className="label-sm" style={{ color: "var(--color-candle)" }}>Coming soon</span>
+                        )}
                         {isSoldOut && (
                           <span className="label-sm" style={{ color: "var(--color-taupe-light)" }}>
                             Sold out
@@ -198,7 +210,7 @@ export default async function RetreatsPage() {
                               lineHeight: 1,
                             }}
                           >
-                            {formatCurrency(lowestPrice)}
+                            {formatRetreatPrice(lowestPrice, retreat.currency)}
                           </div>
                           <div className="label-sm text-[#9B8F84] mt-1">per person</div>
                         </div>
@@ -207,7 +219,7 @@ export default async function RetreatsPage() {
                       <div className="flex flex-col md:items-end gap-3">
                         {!isSoldOut && (
                           <Link
-                            href={`/register/${retreat.slug}`}
+                            href={interestOnly ? `/retreats/${retreat.slug}#register` : `/register/${retreat.slug}`}
                             style={{
                               fontFamily: "Jost, system-ui, sans-serif",
                               fontWeight: 400,
@@ -219,7 +231,7 @@ export default async function RetreatsPage() {
                               paddingBottom: "2px",
                             }}
                           >
-                            Reserve a Place
+                            {retreatCta(retreat.status)}
                           </Link>
                         )}
                         <Link

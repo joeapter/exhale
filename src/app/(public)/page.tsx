@@ -6,10 +6,10 @@ import HomeAtmosphere from "@/components/sections/HomeAtmosphere";
 import HomeTestimonials from "@/components/sections/HomeTestimonials";
 import HomeRetreatCTA from "@/components/sections/HomeRetreatCTA";
 import HomeWhisperWaitlist from "@/components/sections/HomeWhisperWaitlist";
-import { prisma } from "@/lib/prisma";
 import { getSiteImage } from "@/lib/site-images";
 import { getHomeContent } from "@/lib/home-content";
 import { getWhisperMode } from "@/lib/site-settings";
+import { getFeaturedRetreat, retreatCta } from "@/lib/featured-retreat";
 
 export const metadata: Metadata = {
   // `absolute` bypasses the root "%s — EXHALE" template, which would
@@ -21,15 +21,8 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [nextRetreat, heroImage, introImage, content, whisperMode] = await Promise.all([
-    prisma.retreat.findFirst({
-      where: {
-        status: { in: ["PUBLISHED", "SOLD_OUT"] },
-        startDate: { gt: new Date() },
-      },
-      orderBy: { startDate: "asc" },
-      select: { startDate: true, endDate: true, location: true },
-    }),
+  const [featured, heroImage, introImage, content, whisperMode] = await Promise.all([
+    getFeaturedRetreat(),
     getSiteImage("hero_home"),
     getSiteImage("intro_home"),
     getHomeContent(),
@@ -46,7 +39,8 @@ export default async function HomePage() {
     <>
       <HomeHero
         retreatEyebrow={content["home.hero.eyebrow"]}
-        hasUpcomingRetreat={Boolean(nextRetreat)}
+        hasUpcomingRetreat={Boolean(featured)}
+        ctaLabel={featured ? retreatCta(featured.status) : "Explore retreats"}
         heroImage={heroImage}
         titleLine1={content["home.hero.titleLine1"]}
         titleLine2={content["home.hero.titleLine2"]}
@@ -79,7 +73,7 @@ export default async function HomePage() {
             titleLine2={content["home.atmosphere.titleLine2"]}
           />
           <HomeTestimonials />
-          <HomeRetreatCTA />
+          <HomeRetreatCTA retreat={featured} />
         </>
       )}
     </>

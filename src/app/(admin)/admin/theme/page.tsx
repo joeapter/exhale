@@ -6,7 +6,7 @@ import { IMAGE_SLOTS, type ImageSlot } from "@/lib/site-image-slots";
 
 // ─── Theme picker ──────────────────────────────────────────────────────────────
 
-type Theme = "desert" | "forest";
+type Theme = "desert" | "forest" | "morocco";
 
 const themes = [
   {
@@ -31,6 +31,18 @@ const themes = [
     preview: {
       bg: "#F3EDE2", surface: "#DED0BC", accent: "#B89463",
       text: "#322A20", muted: "#746B5F", border: "rgba(122,84,54,0.22)",
+    },
+  },
+  {
+    id: "morocco" as Theme,
+    name: "Morocco",
+    subtitle: "Terracotta & saffron",
+    description:
+      "Sun-warmed sand, terracotta walls and saffron light. The palette of EXHALE Morocco.",
+    swatches: ["#F6EEE3", "#EFE2D0", "#E2B67A", "#B5643F", "#8A6A55", "#2B1D14"],
+    preview: {
+      bg: "#F6EEE3", surface: "#EFE2D0", accent: "#B5643F",
+      text: "#2B1D14", muted: "#8A6A55", border: "rgba(181,100,63,0.25)",
     },
   },
 ];
@@ -66,7 +78,7 @@ function ThemePicker() {
         label="Color Theme"
         description="Switch the site palette. Changes apply to all visitors within 60 seconds."
       />
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl">
         {themes.map(t => {
           const isActive = active === t.id;
           const isSaved = saved === t.id;
@@ -118,7 +130,7 @@ function ThemePicker() {
                   <div className="flex-shrink-0 mt-0.5">
                     {isSaved ? (
                       <div className="label-sm px-3 py-1.5 flex items-center gap-1.5"
-                        style={{ background: t.preview.accent + "18", border: `1px solid ${t.preview.accent}55`, color: t.id === "forest" ? "#8B6520" : "#8B5A30", borderRadius: 2 }}>
+                        style={{ background: t.preview.accent + "18", border: `1px solid ${t.preview.accent}55`, color: t.id === "forest" ? "#8B6520" : t.id === "morocco" ? "#8E4A2C" : "#8B5A30", borderRadius: 2 }}>
                         <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
                         Active
                       </div>
@@ -135,6 +147,101 @@ function ThemePicker() {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+// ─── Featured trip ─────────────────────────────────────────────────────────────
+
+type FeaturedOption = { id: string; title: string; status: string; when: string };
+
+const STATUS_LABEL: Record<string, string> = {
+  INTEREST: "Coming soon · interest only",
+  PUBLISHED: "Open for booking",
+  SOLD_OUT: "Sold out",
+};
+
+function FeaturedTripPicker() {
+  const [options, setOptions] = useState<FeaturedOption[] | null>(null);
+  const [featured, setFeatured] = useState("auto");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("/api/admin/featured-retreat")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => { setOptions(d.retreats); setFeatured(d.featured); })
+      .catch(() => { setOptions([]); setError("Couldn't load trips."); });
+  }, []);
+
+  async function choose(value: string) {
+    if (saving || value === featured) return;
+    const previous = featured;
+    setSaving(true); setError(""); setFeatured(value);
+    try {
+      const res = await fetch("/api/admin/featured-retreat", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ featured: value }),
+      });
+      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error ?? "Save failed");
+    } catch (e) {
+      setFeatured(previous);
+      setError(e instanceof Error ? e.message : "Save failed");
+    } finally { setSaving(false); }
+  }
+
+  const choices = [
+    { id: "auto", title: "Automatic", when: "The soonest upcoming trip", status: "" },
+    ...(options ?? []),
+  ];
+
+  return (
+    <div>
+      <SectionHeading
+        label="Featured Trip"
+        description="The trip the home page, the nav's Upcoming Trip link and /retreat promote. Trips appear here once they're set to Coming soon, Published or Sold out in Retreats."
+      />
+      {options === null ? (
+        <p className="label-sm" style={{ color: "var(--color-taupe-light)" }}>Loading…</p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl">
+          {choices.map((c) => {
+            const active = featured === c.id;
+            return (
+              <button
+                key={c.id}
+                onClick={() => choose(c.id)}
+                disabled={saving}
+                className="text-left px-5 py-4 transition-all duration-200"
+                style={{
+                  border: active ? "2px solid #C8845A" : "2px solid rgba(200,186,170,0.4)",
+                  borderRadius: 6,
+                  background: active ? "rgba(200,132,90,0.06)" : "#FFFFFF",
+                  cursor: saving ? "wait" : "pointer",
+                }}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <div style={{ fontFamily: "Cormorant Garamond, Georgia, serif", fontSize: "1.125rem", color: "#3D2E22" }}>{c.title}</div>
+                    <div style={{ fontFamily: "Jost", fontWeight: 300, fontSize: "0.8125rem", color: "#7A6A5A" }}>{c.when}</div>
+                    {c.status && (
+                      <div className="label-sm" style={{ color: "#9B8F84", marginTop: 6 }}>{STATUS_LABEL[c.status] ?? c.status}</div>
+                    )}
+                  </div>
+                  {active && <span className="label-sm" style={{ color: "#8B5A30" }}>Featured</span>}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {options !== null && options.length === 0 && !error && (
+        <p className="mt-4" style={{ fontFamily: "Jost", fontWeight: 300, fontSize: "0.8125rem", color: "#9B8F84" }}>
+          No upcoming public trips yet.
+        </p>
+      )}
+      {error && <p className="mt-4 text-sm" style={{ color: "#B46464" }}>{error}</p>}
     </div>
   );
 }
@@ -361,7 +468,11 @@ export default function AppearancePage() {
       </div>
 
       <div className="space-y-16">
-        <ThemePicker />
+        <FeaturedTripPicker />
+
+        <div style={{ borderTop: "1px solid rgba(228,216,201,0.6)", paddingTop: "3.5rem" }}>
+          <ThemePicker />
+        </div>
 
         <div style={{ borderTop: "1px solid rgba(228,216,201,0.6)", paddingTop: "3.5rem" }}>
           <SectionHeading

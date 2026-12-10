@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { PAGE_DESIGNS } from "@/lib/page-designs";
 import { useRouter } from "next/navigation";
 
 const inputStyle = {
@@ -25,6 +26,13 @@ const labelStyle = {
   color: "var(--color-taupe-light)",
   display: "block",
   marginBottom: "0.25rem",
+};
+
+const hintStyle = {
+  fontFamily: "Jost, system-ui, sans-serif",
+  fontWeight: 300,
+  fontSize: "0.75rem",
+  color: "#9B8F84",
 };
 
 const textareaStyle = {
@@ -66,6 +74,10 @@ type Retreat = {
   exclusions: string[];
   accommodations: string | null;
   dining: string | null;
+  dateLabel: string | null;
+  priceFrom: number | null;
+  currency: string;
+  pageDesign: string;
   packages: Package[];
 };
 
@@ -93,6 +105,10 @@ export default function EditRetreatForm({ retreat }: { retreat: Retreat }) {
     exclusions: retreat.exclusions.join("\n"),
     accommodations: retreat.accommodations ?? "",
     dining: retreat.dining ?? "",
+    dateLabel: retreat.dateLabel ?? "",
+    priceFrom: retreat.priceFrom != null ? String(retreat.priceFrom / 100) : "",
+    currency: retreat.currency ?? "ILS",
+    pageDesign: retreat.pageDesign ?? "standard",
   });
 
   const [packages, setPackages] = useState<Package[]>(
@@ -199,6 +215,10 @@ export default function EditRetreatForm({ retreat }: { retreat: Retreat }) {
           exclusions: form.exclusions.split("\n").map((s) => s.trim()).filter(Boolean),
           accommodations: form.accommodations || null,
           dining: form.dining || null,
+          dateLabel: form.dateLabel.trim() || null,
+          priceFrom: form.priceFrom.trim() ? Math.round(parseFloat(form.priceFrom) * 100) : null,
+          currency: form.currency,
+          pageDesign: form.pageDesign,
           packages: packages.map((p) => ({
             id: p.id,
             name: p.name,
@@ -285,10 +305,43 @@ export default function EditRetreatForm({ retreat }: { retreat: Retreat }) {
             <label style={labelStyle}>Status</label>
             <select style={{ ...inputStyle, cursor: "pointer" }} value={form.status} onChange={(e) => set("status", e.target.value)}>
               <option value="DRAFT">Draft</option>
-              <option value="PUBLISHED">Published</option>
+              <option value="INTEREST">Coming soon (interest only)</option>
+              <option value="PUBLISHED">Published (bookings open)</option>
               <option value="SOLD_OUT">Sold Out</option>
               <option value="COMPLETED">Completed</option>
               <option value="CANCELED">Canceled</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      {/* Trip page */}
+      <section>
+        <p className="label-sm text-[#9B8F84] mb-5">Trip Page</p>
+        <div className="grid sm:grid-cols-2 gap-6">
+          <div className={fieldClass}>
+            <label style={labelStyle}>Date label</label>
+            <input style={inputStyle} placeholder="e.g. May 2027" value={form.dateLabel} onChange={(e) => set("dateLabel", e.target.value)} />
+            <span style={hintStyle}>Shown instead of the exact dates while they aren&apos;t final.</span>
+          </div>
+          <div className={fieldClass}>
+            <label style={labelStyle}>Page design</label>
+            <select style={{ ...inputStyle, cursor: "pointer" }} value={form.pageDesign} onChange={(e) => set("pageDesign", e.target.value)}>
+              {PAGE_DESIGNS.map((d) => (
+                <option key={d.id} value={d.id}>{d.label}</option>
+              ))}
+            </select>
+          </div>
+          <div className={fieldClass}>
+            <label style={labelStyle}>Headline price (per person)</label>
+            <input style={inputStyle} type="number" min="0" step="1" placeholder="e.g. 3600" value={form.priceFrom} onChange={(e) => set("priceFrom", e.target.value)} />
+            <span style={hintStyle}>Used when the trip has no packages yet. Packages&apos; lowest price wins once added.</span>
+          </div>
+          <div className={fieldClass}>
+            <label style={labelStyle}>Headline price currency</label>
+            <select style={{ ...inputStyle, cursor: "pointer" }} value={form.currency} onChange={(e) => set("currency", e.target.value)}>
+              <option value="ILS">ILS (₪)</option>
+              <option value="USD">USD ($)</option>
             </select>
           </div>
         </div>

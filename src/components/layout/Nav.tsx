@@ -4,9 +4,10 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-const navLinks = [
+// "/retreat" always shows the featured trip (see /admin/theme).
+const baseLinks = [
   { href: "/about", label: "About" },
-  { href: "/retreat", label: "Retreat" },
+  { href: "/retreat", label: "Upcoming Trip" },
   { href: "/past-retreats", label: "Past Retreats" },
   { href: "/facilitators", label: "Facilitators" },
   { href: "/kashrus", label: "Kashrus" },
@@ -15,7 +16,14 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
-export default function Nav() {
+export default function Nav({
+  ctaLabel = "Reserve a Place",
+  hasUpcoming = true,
+}: { ctaLabel?: string; hasUpcoming?: boolean }) {
+  const navLinks = hasUpcoming
+    ? baseLinks
+    : baseLinks.map((l) => (l.href === "/retreat" ? { href: "/retreats", label: "Retreats" } : l));
+  const ctaHref = hasUpcoming ? "/retreat" : "/retreats";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -72,11 +80,11 @@ export default function Nav() {
           {/* CTA + mobile toggle */}
           <div className="flex items-center gap-5">
             <Link
-              href="/retreat"
+              href={ctaHref}
               className="site-nav-cta hidden lg:inline-block label-sm transition-colors duration-300"
               style={{ paddingBottom: "2px" }}
             >
-              Reserve a Place
+              {ctaLabel}
             </Link>
 
             {/* Mobile hamburger */}
@@ -136,7 +144,7 @@ export default function Nav() {
             </Link>
           ))}
           <Link
-            href="/retreat"
+            href={ctaHref}
             onClick={() => setMenuOpen(false)}
             className="mt-4 label-md border-b pb-px transition-colors duration-300"
             style={{
@@ -144,7 +152,7 @@ export default function Nav() {
               borderColor: "color-mix(in srgb, var(--nav-accent) 55%, transparent)",
             }}
           >
-            Reserve a Place
+            {ctaLabel}
           </Link>
         </nav>
 

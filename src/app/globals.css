@@ -318,6 +318,78 @@
   background: var(--nav-text);
 }
 
+/* ─── Morocco theme overrides ─── */
+/* Light palette: sand, terracotta and saffron (matches the Morocco trip page) */
+[data-theme="morocco"] {
+  --color-linen:       #F6EEE3;
+  --color-sand:        #EFE2D0;
+  --color-dune:        #E4CFB4;
+  --color-stone:       #CDAA88;
+  --color-clay:        #B5643F;
+  --color-smoke:       #EADCC8;
+  --color-mist:        #F2E7D8;
+  --color-espresso:    #2B1D14;
+  --color-taupe:       #6E5442;
+  --color-taupe-light: #8A6A55;
+  --color-candle:      #C2773F;
+  --color-warm-white:  #FBF5EC;
+
+  --border-warm:        rgba(181, 100, 63, 0.2);
+  --border-warm-strong: rgba(181, 100, 63, 0.34);
+  --page-hero-bg:       linear-gradient(160deg, #F2E4D0 0%, #E8D2B4 60%, #DDBE98 100%);
+
+  --nav-top-bg:               rgba(246, 238, 227, 0.94);
+  --nav-top-border:           rgba(181, 100, 63, 0.16);
+  --nav-top-backdrop:         blur(14px);
+  --nav-scrolled-bg:          rgba(246, 238, 227, 0.98);
+  --nav-scrolled-border:      rgba(181, 100, 63, 0.22);
+  --nav-scrolled-backdrop:    blur(14px);
+  --nav-text:                 #2B1D14;
+  --nav-text-muted:           #6E5442;
+  --nav-text-subtle:          #8A6A55;
+  --nav-accent:               #B5643F;
+  --nav-panel-bg:             #F6EEE3;
+
+  --footer-bg:           #24170F;
+  --footer-border:       #4A3324;
+  --footer-text-bright:  #FAF3EA;
+  --footer-text:         #EBD9C2;
+  --footer-text-muted:   #B39479;
+  --footer-text-dim:     #8A6A55;
+  --footer-text-faint:   #4A3324;
+
+  --cta-bg:         linear-gradient(180deg, #3A2418 0%, #24170F 100%);
+  --cta-text:       #FAF3EA;
+  --cta-text-muted: rgba(235, 217, 194, 0.75);
+  --cta-accent:     #E2B67A;
+  --cta-glow:       rgba(226, 182, 122, 0.16);
+
+  --upcoming-bg:           linear-gradient(155deg, #EFE2D0 0%, #F6EEE3 52%, #E4CFB4 100%);
+  --upcoming-text:         #2B1D14;
+  --upcoming-text-muted:   #6E5442;
+  --upcoming-accent:       #B5643F;
+  --upcoming-glow:         rgba(226, 182, 122, 0.3);
+}
+
+[data-theme="morocco"] ::selection {
+  background: rgba(181, 100, 63, 0.25);
+  color: #2B1D14;
+}
+
+[data-theme="morocco"] .rule-soft {
+  background: var(--border-warm);
+}
+
+[data-theme="morocco"] .field-base:focus {
+  border-bottom-color: #B5643F;
+}
+
+/* Keep legacy public-page utility colors on the Morocco palette */
+[data-theme="morocco"] .text-\[\#B89080\] { color: var(--color-clay); }
+[data-theme="morocco"] .text-\[\#9B8F84\] { color: var(--color-taupe-light); }
+[data-theme="morocco"] .text-\[\#7A6A5A\] { color: var(--color-taupe); }
+[data-theme="morocco"] .hover\:text-\[\#B89080\]:hover { color: var(--color-candle); }
+
 /* ─── Footer link hover ─── */
 .footer-link:hover       { color: var(--footer-text-bright) !important; }
 .footer-link-faint       { color: var(--footer-text-faint); }

@@ -1,6 +1,6 @@
 // Shared type definitions for Exhale
 
-export type RetreatStatus = "DRAFT" | "PUBLISHED" | "SOLD_OUT" | "COMPLETED" | "CANCELED";
+export type RetreatStatus = "DRAFT" | "INTEREST" | "PUBLISHED" | "SOLD_OUT" | "COMPLETED" | "CANCELED";
 export type RegistrationStatus = "PENDING" | "CONFIRMED" | "WAITLISTED" | "CANCELED" | "REFUNDED";
 export type PaymentStatus = "PENDING" | "PAID" | "PARTIAL" | "REFUNDED" | "FAILED";
 export type PaymentMethod = "STRIPE" | "BANK_TRANSFER" | "CASH" | "OTHER";

@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { whatsappHref } from "@/lib/contact";
 
-const PHONE = "972587280062";
 const MESSAGE = "Hi! I came across EXHALE and I'd love to learn more.";
-const HREF = `https://wa.me/${PHONE}?text=${encodeURIComponent(MESSAGE)}`;
+const HREF = whatsappHref(MESSAGE);
 
 export default function WhatsAppButton() {
   return (

@@ -1,16 +1,19 @@
 import Link from "next/link";
-import { prisma } from "@/lib/prisma";
-import { formatDateRange, retreatNights } from "@/lib/utils";
+import type { RetreatStatus } from "@prisma/client";
+import { retreatNights } from "@/lib/utils";
+import { retreatCta, retreatWhen } from "@/lib/featured-retreat";
 
-export default async function HomeRetreatCTA() {
-  const retreat = await prisma.retreat.findFirst({
-    where: {
-      status: { in: ["PUBLISHED", "SOLD_OUT"] },
-      startDate: { gt: new Date() },
-    },
-    orderBy: { startDate: "asc" },
-    select: { title: true, location: true, startDate: true, endDate: true },
-  });
+type FeaturedSummary = {
+  title: string;
+  location: string;
+  startDate: Date;
+  endDate: Date;
+  dateLabel: string | null;
+  status: RetreatStatus;
+};
+
+export default function HomeRetreatCTA({ retreat }: { retreat: FeaturedSummary | null }) {
+  const interestOnly = retreat?.status === "INTEREST";
   return (
     <section
       className="relative overflow-hidden grain-overlay"
@@ -54,7 +57,7 @@ export default async function HomeRetreatCTA() {
             {retreat?.title ?? "EXHALE"}
             <br />
             <em style={{ fontStyle: "italic", opacity: 0.85 }}>
-              {retreat ? "Your next retreat" : "New dates coming soon"}
+              {!retreat ? "New dates coming soon" : interestOnly ? "Coming soon" : "Your next retreat"}
             </em>
           </h2>
 
@@ -69,7 +72,7 @@ export default async function HomeRetreatCTA() {
             }}
           >
             {retreat
-              ? `${formatDateRange(retreat.startDate, retreat.endDate)} · ${retreatNights(retreat.startDate, retreat.endDate)} nights · ${retreat.location}`
+              ? `${retreatWhen(retreat)} · ${retreatNights(retreat.startDate, retreat.endDate)} nights · ${retreat.location}`
               : "Join the mailing list or contact us for the next dates."}
           </p>
 
@@ -83,7 +86,11 @@ export default async function HomeRetreatCTA() {
               marginBottom: "3rem",
             }}
           >
-            {retreat ? "A small group of women. Limited places." : "A few days to rest, reconnect, and exhale."}
+            {!retreat
+              ? "A few days to rest, reconnect, and exhale."
+              : interestOnly
+                ? "Register your interest. It's free and non-binding."
+                : "A small group of women. Limited places."}
           </p>
 
           <div className="flex flex-wrap items-baseline gap-x-8 gap-y-4">
@@ -101,7 +108,7 @@ export default async function HomeRetreatCTA() {
                 transition: "border-color 0.3s ease",
               }}
             >
-              {retreat ? "Reserve a place" : "Explore retreats"}
+              {retreat ? retreatCta(retreat.status) : "Explore retreats"}
             </Link>
             <Link
               href="/retreat"

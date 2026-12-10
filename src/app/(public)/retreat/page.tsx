@@ -2,16 +2,30 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
-import { formatCurrency } from "@/lib/utils";
-import { prisma } from "@/lib/prisma";
 import { getSiteImages } from "@/lib/site-images";
+import { formatRetreatPrice, getFeaturedRetreat, retreatCta, retreatPriceFrom } from "@/lib/featured-retreat";
+import { toMoroccoTrip } from "@/lib/trip-page";
+import MoroccoTripPage from "@/components/morocco/MoroccoTripPage";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/retreat" },
-  title: "EXHALE — Luxury Escapes for Women",
-  description:
-    "Women-only luxury escapes in Israel. Real rest, beautiful food, and nothing you have to attend.",
-};
+// /retreat always shows the featured trip (picked in /admin/theme, or the
+// soonest upcoming one), in that trip's page design.
+
+export async function generateMetadata(): Promise<Metadata> {
+  const retreat = await getFeaturedRetreat();
+  if (retreat?.pageDesign === "morocco") {
+    return {
+      alternates: { canonical: "/retreat" },
+      title: retreat.seoTitle ?? retreat.title,
+      description: retreat.seoDescription ?? retreat.tagline ?? undefined,
+    };
+  }
+  return {
+    alternates: { canonical: "/retreat" },
+    title: "EXHALE — Luxury Escapes for Women",
+    description:
+      "Women-only luxury escapes in Israel. Real rest, beautiful food, and nothing you have to attend.",
+  };
+}
 
 function formatRetreatDates(start: Date, end: Date) {
   const opts: Intl.DateTimeFormatOptions = { month: "long", day: "numeric" };
@@ -25,30 +39,23 @@ function nightsBetween(start: Date, end: Date) {
 }
 
 export default async function RetreatPage() {
-  const [retreat, imgs] = await Promise.all([
-    prisma.retreat.findFirst({
-      where: {
-        status: { in: ["PUBLISHED", "SOLD_OUT"] },
-        startDate: { gt: new Date() },
-      },
-      orderBy: { startDate: "asc" },
-      include: {
-        packages: { where: { isActive: true }, orderBy: { sortOrder: "asc" } },
-        faqs: { orderBy: { sortOrder: "asc" } },
-      },
-    }),
-    getSiteImages(),
-  ]);
+  const [retreat, imgs] = await Promise.all([getFeaturedRetreat(), getSiteImages()]);
 
   if (!retreat) redirect("/retreats");
+  if (retreat.pageDesign === "morocco") return <MoroccoTripPage trip={toMoroccoTrip(retreat)} />;
+
+  // Interest-only trips take enquiries instead of bookings.
+  const interestOnly = retreat.status === "INTEREST";
+  const ctaHref = interestOnly ? "/contact" : `/register/${retreat.slug}`;
+  const ctaLabel = retreatCta(retreat.status);
 
   const heroSrc  = imgs["hero_retreat"]  ?? "/assets/noor/grounds.webp";
   const gallery1 = imgs["gallery_1"]     ?? "/assets/noor/interior.webp";
   const gallery2 = imgs["gallery_2"]     ?? "/assets/noor/bed.webp";
   const gallery3 = imgs["gallery_3"]     ?? "/assets/noor/lounge.webp";
 
-  const lowestPrice = Math.min(...retreat.packages.map((p) => p.fullPrice));
-  const dates = formatRetreatDates(retreat.startDate, retreat.endDate);
+  const lowestPrice = retreatPriceFrom(retreat);
+  const dates = retreat.dateLabel?.trim() || formatRetreatDates(retreat.startDate, retreat.endDate);
   const nights = nightsBetween(retreat.startDate, retreat.endDate);
 
   const inclusions = retreat.inclusions.length > 0
@@ -203,7 +210,7 @@ export default async function RetreatPage() {
                   marginBottom: "0.25rem",
                 }}
               >
-                From {formatCurrency(lowestPrice)}
+                {lowestPrice ? `From ${formatRetreatPrice(lowestPrice, retreat.currency)}` : "Pricing soon"}
               </p>
               <p className="label-sm text-[#9B8F84] mb-5">per person · all inclusive</p>
 
@@ -248,7 +255,7 @@ export default async function RetreatPage() {
                 </p>
               ) : (
                 <Link
-                  href={`/register/${retreat.slug}`}
+                  href={ctaHref}
                   className="block w-full text-center py-4 uppercase transition-all duration-300"
                   style={{
                     fontFamily: "Jost, system-ui, sans-serif",
@@ -260,7 +267,7 @@ export default async function RetreatPage() {
                     marginBottom: "1rem",
                   }}
                 >
-                  Reserve a Place
+                  {ctaLabel}
                 </Link>
               )}
 
@@ -273,7 +280,7 @@ export default async function RetreatPage() {
                   color: "var(--color-taupe-light)",
                 }}
               >
-                Deposit option available.{" "}
+                {interestOnly ? "Free and non-binding." : "Deposit option available."}{" "}
                 <Link href="/faq" style={{ borderBottom: "1px solid currentColor", paddingBottom: "1px" }}>
                   Questions?
                 </Link>
@@ -404,7 +411,7 @@ export default async function RetreatPage() {
           </h2>
           {retreat.status !== "SOLD_OUT" && (
             <Link
-              href={`/register/${retreat.slug}`}
+              href={ctaHref}
               style={{
                 fontFamily: "Jost, system-ui, sans-serif",
                 fontWeight: 400,
@@ -416,7 +423,7 @@ export default async function RetreatPage() {
                 paddingBottom: "3px",
               }}
             >
-              Reserve a place
+              {ctaLabel}
             </Link>
           )}
         </div>

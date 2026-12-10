@@ -5,6 +5,9 @@ import { z } from "zod";
 import { after } from "next/server";
 import { syncRetreatToStripe } from "@/lib/stripe-catalog";
 import { revalidateRetreatPages } from "@/lib/retreat-cache";
+import { PAGE_DESIGNS } from "@/lib/page-designs";
+
+const pageDesignIds = PAGE_DESIGNS.map((d) => d.id) as [string, ...string[]];
 
 const packageSchema = z.object({
   name: z.string().min(1),
@@ -26,7 +29,11 @@ const schema = z.object({
   endDate: z.string(),
   capacity: z.number().int().positive(),
   spotsRemaining: z.number().int().min(0),
-  status: z.enum(["DRAFT", "PUBLISHED"]).default("DRAFT"),
+  status: z.enum(["DRAFT", "INTEREST", "PUBLISHED"]).default("DRAFT"),
+  dateLabel: z.string().trim().max(60).nullable().optional(),
+  priceFrom: z.number().int().min(0).nullable().optional(),
+  currency: z.enum(["ILS", "USD"]).default("ILS"),
+  pageDesign: z.enum(pageDesignIds).default("standard"),
   packages: z.array(packageSchema).optional(),
 });
 
@@ -51,6 +58,10 @@ export async function POST(req: NextRequest) {
         capacity: data.capacity,
         spotsRemaining: data.spotsRemaining,
         status: data.status,
+        dateLabel: data.dateLabel || null,
+        priceFrom: data.priceFrom ?? null,
+        currency: data.currency,
+        pageDesign: data.pageDesign,
         inclusions: [],
         exclusions: [],
         ...(data.packages?.length

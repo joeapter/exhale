@@ -21,6 +21,7 @@ export default async function AdminRetreatsPage() {
 
   const statusColor: Record<string, string> = {
     DRAFT: "rgba(155,143,132,1)",
+    INTEREST: "rgba(181,100,63,1)",
     PUBLISHED: "rgba(90,122,90,1)",
     SOLD_OUT: "rgba(212,149,106,1)",
     COMPLETED: "rgba(155,143,132,1)",

@@ -208,7 +208,8 @@ export default function NewRetreatPage() {
                 onChange={(e) => set("status", e.target.value)}
               >
                 <option value="DRAFT">Draft</option>
-                <option value="PUBLISHED">Published</option>
+                <option value="INTEREST">Coming soon (interest only)</option>
+                <option value="PUBLISHED">Published (bookings open)</option>
               </select>
             </div>
           </div>
