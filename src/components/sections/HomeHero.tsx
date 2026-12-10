@@ -46,7 +46,7 @@ export default function HomeHero({
   return (
     <section
       className="relative min-h-screen flex flex-col justify-end overflow-hidden"
-      aria-label="EXHALE — Forest escape for women"
+      aria-label="EXHALE — Luxury escapes for women"
     >
       {/* ── Hero image background ── */}
       <div className="absolute inset-0" aria-hidden>

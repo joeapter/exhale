@@ -80,7 +80,7 @@ export default async function Footer() {
                 color: "var(--footer-text-muted)",
               }}
             >
-              FOREST RETREAT FOR WOMEN
+              LUXURY ESCAPES FOR WOMEN
             </p>
             <p
               style={{

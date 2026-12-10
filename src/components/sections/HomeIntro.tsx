@@ -40,7 +40,7 @@ export default function HomeIntro({
           >
             <Image
               src={imageSrc ?? "/assets/7.webp"}
-              alt="Forest retreat view"
+              alt="An EXHALE escape"
               fill
               className="object-cover object-left"
               style={{ objectPosition: "left center" }}

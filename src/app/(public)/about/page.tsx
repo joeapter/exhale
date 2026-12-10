@@ -108,7 +108,7 @@ export default function AboutPage() {
               </p>
               <p>
                 We wanted something different. Something honest and beautiful,
-                embraced by the restorative quiet of the forest.
+                in places that truly restore you.
               </p>
             </div>
           </div>

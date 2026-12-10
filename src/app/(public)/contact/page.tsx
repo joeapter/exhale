@@ -119,7 +119,7 @@ export default function ContactPage() {
                     lineHeight: 1.7,
                   }}
                 >
-                  Northern Israel
+                  Israel
                 </p>
               </div>
             </div>
